@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6e7278"/></marker>
+    <style>
+      .t{font-family:Geist,sans-serif;fill:#20242c}
+      .h{font-size:46px;font-weight:600;font-family:Geist,sans-serif;letter-spacing:-0.5px}
+      .s{font-size:24px;fill:#63676e}
+      .b{font-size:27px;font-weight:600}
+      .d{font-size:18px;fill:#44484f}
+      .r{font-size:17px;font-weight:600;fill:#1f3a5f}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#fcfbf8"/>
+  <text x="80" y="100" class="t h">Who does what</text>
+  <text x="80" y="142" class="t s">Each role is a separate agent. Nobody approves their own work.</text>
+
+  <!-- owner + translator -->
+  <rect x="80" y="190" width="380" height="120" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-width="2"/>
+  <text x="108" y="236" class="t b" style="fill:#20242c">Owner (a person)</text>
+  <text x="108" y="268" class="t d" style="fill:#63676e">Goals, product calls, spend,</text>
+  <text x="108" y="292" class="t d" style="fill:#63676e">anything that can't be undone</text>
+
+  <rect x="610" y="190" width="380" height="120" rx="4" fill="#f4f2ec" stroke="#1f3a5f" stroke-width="2"/>
+  <text x="638" y="236" class="t b">Translator</text>
+  <text x="638" y="268" class="t d">Plain-English updates, decision</text>
+  <text x="638" y="292" class="t d">cards, answers passed word for word</text>
+  <line x1="464" y1="250" x2="604" y2="250" stroke="#6e7278" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="606" y1="270" x2="468" y2="270" stroke="#6e7278" stroke-width="3" marker-end="url(#a)"/>
+
+  <!-- coordinator -->
+  <rect x="610" y="370" width="380" height="130" rx="4" fill="#1f3a5f"/>
+  <text x="638" y="416" class="t b" style="fill:#fcfbf8">Coordinator</text>
+  <text x="638" y="448" class="t d" style="fill:#dfe4ec">Plans, writes specs, routes findings,</text>
+  <text x="638" y="472" class="t d" style="fill:#dfe4ec">lands work. Never edits product code.</text>
+  <line x1="800" y1="314" x2="800" y2="364" stroke="#6e7278" stroke-width="3" marker-end="url(#a)"/>
+
+  <!-- workers -->
+  <rect x="80" y="580" width="330" height="170" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+  <text x="106" y="624" class="t b">Planner</text>
+  <text x="106" y="656" class="t d">Designs larger work and</text>
+  <text x="106" y="680" class="t d">writes the task list.</text>
+  <text x="106" y="722" class="t d" style="fill:#63676e">Strongest planning model</text>
+
+  <rect x="450" y="580" width="330" height="170" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+  <text x="476" y="624" class="t b">Builders</text>
+  <text x="476" y="656" class="t d">One task, one workspace,</text>
+  <text x="476" y="680" class="t d">only the files allowed.</text>
+  <text x="476" y="722" class="t r">Never approve their own work</text>
+
+  <rect x="820" y="580" width="330" height="170" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+  <text x="846" y="624" class="t b">Reviewers</text>
+  <text x="846" y="656" class="t d">A different AI lab checks it,</text>
+  <text x="846" y="680" class="t d">then a recorded final review.</text>
+  <text x="846" y="722" class="t r">Read-only</text>
+
+  <rect x="1190" y="580" width="330" height="170" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+  <text x="1216" y="624" class="t b">Second opinion</text>
+  <text x="1216" y="656" class="t d">When an approach keeps failing,</text>
+  <text x="1216" y="680" class="t d">a different design, not a patch.</text>
+  <text x="1216" y="722" class="t d" style="fill:#63676e">Called by rule, not by mood</text>
+
+  <path d="M700,504 L245,574" fill="none" stroke="#6e7278" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M760,504 L615,574" fill="none" stroke="#6e7278" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M840,504 L985,574" fill="none" stroke="#6e7278" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M900,504 L1355,574" fill="none" stroke="#6e7278" stroke-width="3" marker-end="url(#a)"/>
+
+  <!-- gate -->
+  <rect x="1190" y="190" width="330" height="310" rx="4" fill="#ffffff" stroke="#6e7278" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="1216" y="236" class="t b">The gate</text>
+  <text x="1216" y="270" class="t d">The final verifier is a</text>
+  <text x="1216" y="294" class="t d">test run, never a model's</text>
+  <text x="1216" y="318" class="t d">opinion.</text>
+  <text x="1216" y="364" class="t d">Every proof runs fresh on</text>
+  <text x="1216" y="388" class="t d">the exact code being</text>
+  <text x="1216" y="412" class="t d">shipped. Known gaps can</text>
+  <text x="1216" y="436" class="t d">only shrink.</text>
+  <line x1="994" y1="435" x2="1184" y2="435" stroke="#6e7278" stroke-width="3" marker-end="url(#a)"/>
+  <text x="80" y="855" class="t s" style="font-size:20px">How we build</text>
+</svg>

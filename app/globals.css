@@ -363,6 +363,14 @@ pre code {
   color: var(--text-muted);
 }
 
+/* Diagrams in MDX: full column width, hairline frame so a paper-coloured
+   figure still reads as a figure. Each links to its full-size file. */
+.prose img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-subtle);
+}
+
 .prose blockquote {
   border-left: 2px solid var(--border-strong);
   padding-left: var(--space-lg);

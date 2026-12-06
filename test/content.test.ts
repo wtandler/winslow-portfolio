@@ -149,7 +149,9 @@ describe("getAllProjects", () => {
   it("keeps every case study body under 1,400 words", () => {
     // Length discipline from the copy-voice rules in CLAUDE.md. Count prose
     // words only: MDX comments and bare markdown markers are not words.
+    // Long-form articles (longform: true) are exempt.
     for (const project of getAllProjects()) {
+      if (project.frontmatter.longform) continue;
       const words = project.content
         .replace(/\{\/\*[\s\S]*?\*\/\}/g, " ")
         .split(/\s+/)
@@ -234,6 +236,24 @@ describe("project frontmatter edge cases", () => {
         expect(project!.frontmatter.stack).toEqual([]);
         expect(project!.frontmatter.ownership).toBeUndefined();
         expect(project!.frontmatter.urlLabel).toBeUndefined();
+        expect(project!.frontmatter.longform).toBe(false);
+      }
+    );
+  });
+
+  it("reads longform only when it is literally true", () => {
+    withFixture(
+      "__fixture-longform__",
+      `---\ntitle: "Long form"\nsummary: "An article."\ndate: "2026-01-01"\nlongform: true\n---\n\nBody.\n`,
+      () => {
+        expect(getProjectBySlug("__fixture-longform__")!.frontmatter.longform).toBe(true);
+      }
+    );
+    withFixture(
+      "__fixture-longform-string__",
+      `---\ntitle: "Long form"\nsummary: "An article."\ndate: "2026-01-01"\nlongform: "yes"\n---\n\nBody.\n`,
+      () => {
+        expect(getProjectBySlug("__fixture-longform-string__")!.frontmatter.longform).toBe(false);
       }
     );
   });

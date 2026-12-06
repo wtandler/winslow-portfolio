@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"/></marker>
+    <style>
+      .t{font-family:Geist,sans-serif;fill:#20242c}
+      .h{font-size:46px;font-weight:600;font-family:Geist,sans-serif;letter-spacing:-0.5px}
+      .s{font-size:24px;fill:#63676e}
+      .b{font-size:26px;font-weight:600}
+      .d{font-size:18px;fill:#44484f}
+      .l{font-size:18px;font-weight:600;fill:#1f3a5f}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#fcfbf8"/>
+  <text x="80" y="100" class="t h">When the owner gets asked</text>
+  <text x="80" y="142" class="t s">The owner's time goes only where a person has to decide.</text>
+
+  <rect x="80" y="220" width="300" height="110" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+  <text x="106" y="268" class="t b">A question</text><text x="106" y="300" class="t d">comes up during the work</text>
+
+  <polygon points="620,190 820,275 620,360 420,275" fill="#ffffff" stroke="#1f3a5f" stroke-width="3"/>
+  <text x="620" y="268" class="t b" text-anchor="middle" style="font-size:22px">Purely</text>
+  <text x="620" y="296" class="t b" text-anchor="middle" style="font-size:22px">technical?</text>
+  <line x1="384" y1="275" x2="414" y2="275" stroke="#1f3a5f" stroke-width="3" marker-end="url(#a)"/>
+
+  <rect x="940" y="200" width="580" height="150" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+  <text x="966" y="250" class="t b">Agents decide from the evidence</text>
+  <text x="966" y="284" class="t d">Frameworks, table layouts, internal names, fixes.</text>
+  <text x="966" y="310" class="t d">Recorded, never sent to the owner as a question.</text>
+  <line x1="824" y1="275" x2="934" y2="275" stroke="#1f3a5f" stroke-width="3" marker-end="url(#a)"/>
+  <text x="852" y="262" class="t l">yes</text>
+
+  <line x1="620" y1="364" x2="620" y2="440" stroke="#1f3a5f" stroke-width="3" marker-end="url(#a)"/>
+  <text x="634" y="410" class="t l">no</text>
+
+  <rect x="80" y="450" width="1440" height="140" rx="4" fill="#f4f2ec" stroke="#1f3a5f" stroke-width="2"/>
+  <text x="106" y="496" class="t b">It goes to the owner if it touches:</text>
+  <text x="106" y="540" class="t d">What the person using the product sees  ·  Cost  ·  Anything that can't be undone  ·  Anything that speaks</text>
+  <text x="106" y="566" class="t d">for the organization outside the product  ·  A change to a binding rule  ·  Sign-in, permissions, data leaving the system</text>
+
+  <line x1="300" y1="594" x2="300" y2="650" stroke="#1f3a5f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="80" y="660" width="440" height="160" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-width="2"/>
+  <text x="106" y="706" class="t b" style="fill:#20242c">Decision card</text>
+  <text x="106" y="740" class="t d" style="fill:#63676e">Plain English: what, why, cost, risk.</text>
+  <text x="106" y="766" class="t d" style="fill:#63676e">Options plus a recommendation.</text>
+  <text x="106" y="792" class="t d" style="fill:#63676e">One tap to answer.</text>
+
+  <line x1="524" y1="740" x2="574" y2="740" stroke="#1f3a5f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="580" y="660" width="440" height="160" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+  <text x="606" y="706" class="t b">Owner answers</text>
+  <text x="606" y="740" class="t d">The answer is passed on word for</text>
+  <text x="606" y="766" class="t d">word, scoped to that one question.</text>
+  <text x="606" y="792" class="t d">Never a blanket "yes to everything".</text>
+
+  <line x1="1024" y1="740" x2="1074" y2="740" stroke="#1f3a5f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="1080" y="660" width="440" height="160" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+  <text x="1106" y="706" class="t b">Recorded in the plan</text>
+  <text x="1106" y="740" class="t d">Exact words and the date, so</text>
+  <text x="1106" y="766" class="t d">nobody asks the same question</text>
+  <text x="1106" y="792" class="t d">twice or stretches the answer.</text>
+  <text x="80" y="870" class="t s" style="font-size:20px">How we build</text>
+</svg>

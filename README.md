@@ -50,4 +50,4 @@ archived), `category` (enterprise | independent | earlier, defaults to
 independent), `ownership` (one-line role label), `url`, `github`, `priority`.
 It renders as a card on the projects page and a full page at
 `/projects/<slug>`. Keep the body under 1,400 words; the test suite enforces
-this.
+this. Long-form articles set `longform: true` and are exempt from the limit.

@@ -36,6 +36,9 @@ export interface ProjectFrontmatter {
   github?: string;
   // Higher sorts first; ties fall back to date (newest first). Defaults to 0.
   priority?: number;
+  // Long-form article rather than a case study: exempt from the 1,400-word
+  // case-study limit. Defaults to false.
+  longform: boolean;
 }
 
 export type Project = ContentEntry<ProjectFrontmatter>;
@@ -91,6 +94,7 @@ function normalizeFrontmatter(
     urlLabel: data.urlLabel ? String(data.urlLabel) : undefined,
     github: data.github ? String(data.github) : undefined,
     priority: typeof data.priority === "number" ? data.priority : 0,
+    longform: data.longform === true,
   };
 }
 
