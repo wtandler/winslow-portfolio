@@ -237,6 +237,19 @@ describe("project frontmatter edge cases", () => {
         expect(project!.frontmatter.ownership).toBeUndefined();
         expect(project!.frontmatter.urlLabel).toBeUndefined();
         expect(project!.frontmatter.longform).toBe(false);
+        expect(project!.frontmatter.listTitle).toBeUndefined();
+      }
+    );
+  });
+
+  it("reads an optional listTitle alongside the full title", () => {
+    withFixture(
+      "__fixture-list-title__",
+      `---\ntitle: "A long article headline"\nlistTitle: "Short Name"\nsummary: "An article."\ndate: "2026-01-01"\n---\n\nBody.\n`,
+      () => {
+        const { frontmatter } = getProjectBySlug("__fixture-list-title__")!;
+        expect(frontmatter.title).toBe("A long article headline");
+        expect(frontmatter.listTitle).toBe("Short Name");
       }
     );
   });

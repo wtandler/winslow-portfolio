@@ -13,6 +13,9 @@ import {
 
 export interface ProjectFrontmatter {
   title: string;
+  // Shorter title for the project table row; the case-study page keeps
+  // title as its heading. Falls back to title when absent.
+  listTitle?: string;
   summary: string;
   date: string;
   // Optional "last updated" date, shown alongside the start date.
@@ -79,6 +82,7 @@ function normalizeFrontmatter(
 
   return {
     title: String(data.title),
+    listTitle: data.listTitle ? String(data.listTitle) : undefined,
     summary: String(data.summary),
     date: normalizeContentDate("content/projects", slug, data.date),
     updated: data.updated

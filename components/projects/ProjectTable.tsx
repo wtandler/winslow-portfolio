@@ -24,7 +24,8 @@ export function ProjectTable({ projects }: { projects: Project[] }) {
 
 function ProjectRow({ project }: { project: Project }) {
   const { slug, frontmatter } = project;
-  const { title, summary, date, platforms, status, ownership } = frontmatter;
+  const { title, listTitle, summary, date, platforms, status, ownership } =
+    frontmatter;
 
   return (
     <Link href={`/projects/${slug}`} className="project-row">
@@ -33,7 +34,7 @@ function ProjectRow({ project }: { project: Project }) {
           className="project-row-title text-lg font-semibold mb-1.5"
           style={{ color: "var(--text-primary)", letterSpacing: "-0.015em" }}
         >
-          {title}
+          {listTitle ?? title}
         </h3>
         <p
           className="project-row-summary text-[0.9375rem]"
