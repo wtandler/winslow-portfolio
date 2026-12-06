@@ -14,7 +14,7 @@ AI agents write all of the code for [Threadbase](/projects/threadbase). In about
 
 I started researching the concepts, the design and the outcomes the product had to deliver in August 2025, and over the next year I built and scrapped four versions. This fifth and final version started in August 2026, once the product and, more important, the build process were settled. Much of what made this version possible was how fast the models and agent harnesses (the software that lets a model work through a task on its own) improved. The process below, from a request to a live release, wasn't workable until they had.
 
-Nothing in the build system's roles, review rules, loops or release gates depends on what the product does; only the rulebook is specific to Threadbase. I refined the system on Threadbase, which is the only product it builds today, so it has been proven on one product so far.
+The build system is general. Its roles, review rules, loops and release gates don't depend on the product, and only the rulebook is specific to Threadbase. I refined the system on Threadbase, and it runs Threadbase today.
 
 ## 1. Write the rulebook first
 
@@ -38,7 +38,7 @@ Each role is a separate agent with one job:
 - **The gate:** the final verifier is an automated test run that gives the same answer every time, so a release never rests on a model's opinion.
 - **Translator:** sits between me and the coordinator, turns technical reports into plain English, and turns stacks of questions into short decision cards.
 
-The strongest planning model plans, and faster, cheaper models build from a clear spec. A model from a different lab reviews, because two models from the same family tend to miss the same things.
+The strongest planning model plans, and faster, cheaper models build from a clear spec. A model from a different lab reviews, because two models from the same family miss the same things.
 
 ## 3. From request to release
 
@@ -92,7 +92,7 @@ The system runs on five loops, all shown in the section 3 diagram, on cycles fro
 - **Merge queue (hours).** Update, re-check and merge the next change. A change leaves the queue only when its check passes on the exact commit.
 - **Nightly release (daily).** Release and check the live test copy. A failure stops the loop until someone has diagnosed the cause.
 - **Plan gate (per goal).** New work enters only after I approve the plan, and no loop picks its own next feature. Everything inside an approved plan runs on its own, so deciding what gets built next is the one place I stay in the loop.
-- **Learning loop (weeks).** Each lesson becomes a dated written rule that every future agent reads. "Codex adds scope" (OpenAI's coding agent tended to add work nobody asked for and skip work that was asked for) became checklists that are checked for anything missing and for anything extra. "Reviews never end" became the three-round rule. A blanket "yes" became word-for-word answers.
+- **Learning loop (weeks).** Each lesson becomes a dated written rule that every future agent reads. "Codex adds scope" (OpenAI's coding agent added work nobody asked for and skipped work that was asked for) became checklists that are checked for anything missing and for anything extra. "Reviews never end" became the three-round rule. A blanket "yes" became word-for-word answers.
 
 The coordinator itself doesn't loop. It starts builders, ends its turn, and wakes only when a builder reports, a check finishes, or I answer, so it can run all day without spending tokens (the units AI usage is billed in) while it waits.
 
@@ -114,7 +114,7 @@ Each failure ended in a diagnosis and a fix, with no blind retries, and only the
 
 ## What I'd tell anyone building this way
 
-The models matter less than the rules around them. These are the rules I'd start with on any product, though so far I've proven them only on Threadbase:
+The models matter less than the rules around them. These are the rules I'd start with on any product:
 
 1. Write the rules before the code, and give each one a permanent ID.
 2. Make gaps come back as questions, so no agent invents what the product means.
