@@ -47,7 +47,8 @@ Drop a `.mdx` file in `content/projects/` with frontmatter. Required: `title`,
 requires at least one). Optional: `updated`, `stack` (implementation detail,
 shown only inside the case study), `status` (live | in-progress | completed |
 archived), `category` (enterprise | independent | earlier, defaults to
-independent), `ownership` (one-line role label), `url`, `github`, `priority`.
+independent), `ownership` (one-line role label), `listTitle` (shorter title for the
+projects table row), `url`, `github`, `priority`.
 It renders as a card on the projects page and a full page at
 `/projects/<slug>`. Keep the body under 1,400 words; the test suite enforces
-this.
+this. Long-form articles set `longform: true` and are exempt from the limit.

@@ -25,7 +25,7 @@ Writing rules for all `content/` prose (modeled on Winslow's own writing: conclu
 - **Numbers over adjectives.** If a count, percentage, date, or dollar amount exists, use it instead of an intensifier ("brutal", "massive", "absurd"). Keep every concrete number when editing; cut adjectives a metric could replace.
 - **Enumerate reasons.** Multiple reasons or conditions go in a numbered or bulleted list, each item carrying its data inline.
 - **Cut restatement.** Delete sentences that re-say what the previous sentence or section already established. Don't end a section by summarizing it.
-- **Length discipline.** A case study body stays under 1,400 words, most near 600 to 1,000. The Problem section is one paragraph.
+- **Length discipline.** A case study body stays under 1,400 words, most near 600 to 1,000. The Problem section is one paragraph. Long-form articles (frontmatter `longform: true`) are exempt from the word limit.
 
 ## Skill routing
 

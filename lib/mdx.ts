@@ -13,6 +13,9 @@ import {
 
 export interface ProjectFrontmatter {
   title: string;
+  // Shorter title for the project table row; the case-study page keeps
+  // title as its heading. Falls back to title when absent.
+  listTitle?: string;
   summary: string;
   date: string;
   // Optional "last updated" date, shown alongside the start date.
@@ -36,6 +39,9 @@ export interface ProjectFrontmatter {
   github?: string;
   // Higher sorts first; ties fall back to date (newest first). Defaults to 0.
   priority?: number;
+  // Long-form article rather than a case study: exempt from the 1,400-word
+  // case-study limit. Defaults to false.
+  longform: boolean;
 }
 
 export type Project = ContentEntry<ProjectFrontmatter>;
@@ -76,6 +82,7 @@ function normalizeFrontmatter(
 
   return {
     title: String(data.title),
+    listTitle: data.listTitle ? String(data.listTitle) : undefined,
     summary: String(data.summary),
     date: normalizeContentDate("content/projects", slug, data.date),
     updated: data.updated
@@ -91,6 +98,7 @@ function normalizeFrontmatter(
     urlLabel: data.urlLabel ? String(data.urlLabel) : undefined,
     github: data.github ? String(data.github) : undefined,
     priority: typeof data.priority === "number" ? data.priority : 0,
+    longform: data.longform === true,
   };
 }
 

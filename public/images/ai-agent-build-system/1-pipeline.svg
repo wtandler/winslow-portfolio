@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960">
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#63676e"/></marker>
+<marker id="u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+<marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4f6684"/></marker>
+<style>
+.t{font-family:Geist,sans-serif;fill:#20242c}
+.h{font-family:Geist,sans-serif;letter-spacing:-0.5px;font-size:44px;font-weight:600}
+.s{font-size:21px;fill:#63676e}
+.bt{font-size:17px;font-weight:600}
+.bd{font-size:13px;fill:#44484f}
+.q{font-size:14px;font-weight:600;fill:#92400e}
+.y{font-family:Geist,sans-serif;font-size:12.5px;font-weight:500;fill:#1f3a5f;letter-spacing:.5px}
+.n{font-family:Geist,sans-serif;font-size:12.5px;font-weight:500;fill:#b45309;letter-spacing:.5px}
+.ej{font-family:Geist,sans-serif;font-size:12px;font-weight:500;fill:#b91c1c;letter-spacing:1px}
+.lg{font-family:Geist,sans-serif;font-size:12px;font-weight:500;fill:#4f6684;letter-spacing:1px}
+</style></defs>
+<rect width="1600" height="960" fill="#fcfbf8"/>
+<text x="80" y="84" class="t h">From request to release</text>
+<text x="80" y="120" class="t s">Blue arrows go forward. Amber arrows loop back. Red arrows eject the work from the loop.</text>
+<rect x="80" y="260.0" width="135" height="80" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+<text x="94" y="286.0" class="t bt">Request</text>
+<text x="94" y="307.0" class="t bd">A goal in</text>
+<text x="94" y="325.0" class="t bd">plain words</text>
+<rect x="255" y="260.0" width="145" height="80" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+<text x="269" y="286.0" class="t bt">Plan</text>
+<text x="269" y="307.0" class="t bd">Task list, files,</text>
+<text x="269" y="325.0" class="t bd">costs, models</text>
+<polygon points="500,250 570,300 500,350 430,300" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<text x="500" y="297" class="t q" text-anchor="middle">Owner</text><text x="500" y="315" class="t q" text-anchor="middle">approves?</text>
+<rect x="615" y="260.0" width="130" height="80" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+<text x="629" y="286.0" class="t bt">Spec</text>
+<text x="629" y="307.0" class="t bd">Fixed template;</text>
+<text x="629" y="325.0" class="t bd">unverified = failed</text>
+<rect x="785" y="260.0" width="130" height="80" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+<text x="799" y="286.0" class="t bt">Build</text>
+<text x="799" y="307.0" class="t bd">Own workspace,</text>
+<text x="799" y="325.0" class="t bd">allowed files only</text>
+<rect x="955" y="260.0" width="130" height="80" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+<text x="969" y="286.0" class="t bt">Review</text>
+<text x="969" y="307.0" class="t bd">A model from a</text>
+<text x="969" y="325.0" class="t bd">different AI lab</text>
+<polygon points="1200,250 1270,300 1200,350 1130,300" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<text x="1200" y="297" class="t q" text-anchor="middle">Important</text><text x="1200" y="315" class="t q" text-anchor="middle">finding?</text>
+<rect x="1325" y="260.0" width="175" height="80" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+<text x="1339" y="286.0" class="t bt">Final review</text>
+<text x="1339" y="307.0" class="t bd">Recorded on the</text>
+<text x="1339" y="325.0" class="t bd">exact last commit</text>
+<path d="M215,300 L253,300" fill="none" stroke="#1f3a5f" stroke-width="2.5"  marker-end="url(#u)"/>
+<path d="M400,300 L428,300" fill="none" stroke="#1f3a5f" stroke-width="2.5"  marker-end="url(#u)"/>
+<path d="M570,300 L613,300" fill="none" stroke="#1f3a5f" stroke-width="2.5"  marker-end="url(#u)"/>
+<text x="578" y="290" class="y" text-anchor="start">YES</text>
+<path d="M745,300 L783,300" fill="none" stroke="#1f3a5f" stroke-width="2.5"  marker-end="url(#u)"/>
+<path d="M915,300 L953,300" fill="none" stroke="#1f3a5f" stroke-width="2.5"  marker-end="url(#u)"/>
+<path d="M1085,300 L1128,300" fill="none" stroke="#1f3a5f" stroke-width="2.5"  marker-end="url(#u)"/>
+<path d="M1270,300 L1323,300" fill="none" stroke="#1f3a5f" stroke-width="2.5"  marker-end="url(#u)"/>
+<text x="1278" y="290" class="y" text-anchor="start">NO</text>
+<path d="M500,250 L500,190 L327,190 L327,258" fill="none" stroke="#b45309" stroke-width="2.5"  marker-end="url(#b)"/>
+<text x="510" y="182" class="n" text-anchor="start">NO · REVISE THE PLAN</text>
+<polygon points="1200,420 1270,470 1200,520 1130,470" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<text x="1200" y="467" class="t q" text-anchor="middle">Under 3</text><text x="1200" y="485" class="t q" text-anchor="middle">rounds?</text>
+<path d="M1200,350 L1200,418" fill="none" stroke="#b45309" stroke-width="2.5"  marker-end="url(#b)"/>
+<text x="1210" y="385" class="n" text-anchor="start">YES</text>
+<path d="M1130,470 L850,470 L850,342" fill="none" stroke="#b45309" stroke-width="2.5"  marker-end="url(#b)"/>
+<text x="870" y="462" class="n" text-anchor="start">YES · FIX ROUND, REVIEW AGAIN</text>
+<path d="M1270,470 L1318,470" fill="none" stroke="#b91c1c" stroke-width="2.5"  marker-end="url(#r)"/>
+<text x="1278" y="460" class="ej" text-anchor="start">NO</text>
+<rect x="1320" y="422.0" width="200" height="96" rx="4" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+<text x="1334" y="444.0" class="ej">LEAVES THE LOOP</text>
+<text x="1334" y="464.0" class="t bt">Eject</text>
+<text x="1334" y="485.0" class="t bd">A fresh model drafts a</text>
+<text x="1334" y="503.0" class="t bd">different design for the owner</text>
+<path d="M1500,300 L1540,300 L1540,730 L1502,730" fill="none" stroke="#1f3a5f" stroke-width="2.5"  marker-end="url(#u)"/>
+<rect x="1360" y="690.0" width="140" height="80" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+<text x="1374" y="716.0" class="t bt">Merge queue</text>
+<text x="1374" y="737.0" class="t bd">Update the next</text>
+<text x="1374" y="755.0" class="t bd">change, re-check</text>
+<polygon points="1220,680 1298,730 1220,780 1142,730" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<text x="1220" y="727" class="t q" text-anchor="middle">Green on</text><text x="1220" y="745" class="t q" text-anchor="middle">exact commit?</text>
+<path d="M1360,730 L1300,730" fill="none" stroke="#1f3a5f" stroke-width="2.5"  marker-end="url(#u)"/>
+<path d="M1220,780 L1220,820 L1430,820 L1430,772" fill="none" stroke="#b45309" stroke-width="2.5"  marker-end="url(#b)"/>
+<text x="1232" y="840" class="n" text-anchor="start">NO · FIX AND RE-CHECK</text>
+<path d="M1142,730 L1094,730" fill="none" stroke="#1f3a5f" stroke-width="2.5"  marker-end="url(#u)"/>
+<text x="1100" y="720" class="y" text-anchor="start">YES</text>
+<rect x="930" y="690.0" width="162" height="80" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-width="2"/>
+<text x="944" y="716.0" class="t bt">Nightly release</text>
+<text x="944" y="737.0" class="t bd">Deploy to the live</text>
+<text x="944" y="755.0" class="t bd">test copy, ~35 checks</text>
+<polygon points="810,680 880,730 810,780 740,730" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<text x="810" y="727" class="t q" text-anchor="middle">Live checks</text><text x="810" y="745" class="t q" text-anchor="middle">pass?</text>
+<path d="M930,730 L882,730" fill="none" stroke="#1f3a5f" stroke-width="2.5"  marker-end="url(#u)"/>
+<path d="M740,730 L702,730" fill="none" stroke="#1f3a5f" stroke-width="2.5"  marker-end="url(#u)"/>
+<text x="708" y="720" class="y" text-anchor="start">YES</text>
+<rect x="540" y="690.0" width="160" height="80" rx="4" fill="#ffffff" stroke="#1f3a5f" stroke-width="2"/>
+<text x="554" y="716.0" class="t bt">Go live</text>
+<text x="554" y="737.0" class="t bd">37-step checklist,</text>
+<text x="554" y="755.0" class="t bd">rehearsed first</text>
+<path d="M810,780 L810,826" fill="none" stroke="#b91c1c" stroke-width="2.5"  marker-end="url(#r)"/>
+<text x="820" y="800" class="ej" text-anchor="start">NO</text>
+<rect x="700" y="832.0" width="260" height="96" rx="4" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+<text x="714" y="854.0" class="ej">LEAVES THE LOOP</text>
+<text x="714" y="874.0" class="t bt">Halt</text>
+<text x="714" y="895.0" class="t bd">No retry until the failure is</text>
+<text x="714" y="913.0" class="t bd">read and the cause is found</text>
+<rect x="80" y="695.0" width="390" height="110" rx="4" fill="#f4f2ec" stroke="#4f6684" stroke-width="2"/>
+<text x="94" y="717.0" class="lg">WEEKS</text>
+<text x="94" y="737.0" class="t bt">Learning loop</text>
+<text x="94" y="758.0" class="t bd">Every eject and halt becomes a</text>
+<text x="94" y="776.0" class="t bd">written rule every agent reads.</text>
+<text x="94" y="794.0" class="t bd">Exits when the owner approves it.</text>
+<path d="M700,880 L472,880 L472,807" fill="none" stroke="#4f6684" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#p)"/>
+<path d="M1320,500 L1290,500 L1290,600 L440,600 L440,693" fill="none" stroke="#4f6684" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#p)"/>
+<path d="M327,695 L327,342" fill="none" stroke="#4f6684" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#p)"/>
+<text x="339" y="560" class="lg" text-anchor="start">RULES FEED THE NEXT PLAN</text>
+</svg>
