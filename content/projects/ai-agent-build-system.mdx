@@ -18,9 +18,9 @@ Nothing in the build system's roles, review rules, loops or release gates depend
 
 ## 1. Write the rulebook first
 
-The specification came before any product code. It is 18 documents covering the domain model (what a program, risk, milestone or decision is), how records change over time, when to trust a recommendation, the analysis engine, every main screen, security, and verification. They hold about 355 binding rules, each with a permanent ID that code, tests and reviews can cite.
+The specification came before any product code. It is 18 documents covering the domain model (what a program, risk, milestone or decision is), how records change over time, when to trust a recommendation, the analysis engine, every main screen, security, and verification. Every statement in them has a permanent ID that code, tests and reviews can cite, and about 355 of them are ranked Binding.
 
-Each rule has one of three ranks. **Fixed** rules never change. **Binding** rules must hold and change only with my sign-off. **Guidance** can be set aside for any approach that still meets the fixed and binding rules.
+Each statement has one of three ranks. **Fixed** statements never change. **Binding** statements must hold and change only with my sign-off. **Guidance** can be set aside for any approach that still meets the Fixed and Binding statements.
 
 Two principles govern how AI builders use the rulebook. Where it is silent, on a framework, a table layout or a name, the builder decides. Where it has a gap or a contradiction, the builder raises it with me as a defect and does not invent what the product means. The second principle matters most, because language models fill gaps confidently.
 
@@ -80,7 +80,7 @@ AI reviewers will find something to say forever if you let them, so three rules 
 
 [![When the owner gets asked](/images/ai-agent-build-system/4-owner-decisions.png)](/images/ai-agent-build-system/4-owner-decisions.png)
 
-The agents make purely technical choices from the evidence. They ask me about what users will experience, cost, anything that can't be undone or that speaks for the organization, and changes to binding rules. Each question reaches me as a numbered plain-English decision card with options and a recommendation, answerable in one tap.
+The agents make purely technical choices from the evidence. They ask me about what users will experience, cost, anything that can't be undone or that speaks for the organization, and changes to Binding statements. Each question reaches me as a numbered plain-English decision card with options and a recommendation, answerable in one tap.
 
 My answer goes into the plan word for word, with the date, because of an early mistake. I answered a long list of questions with "yes to everything else," and the system recorded that as an open-ended exception that went further than I meant. Now each answer applies only to the question it answered.
 
@@ -92,7 +92,7 @@ The system runs on five loops, all shown in the section 3 diagram, on cycles fro
 - **Merge queue (hours).** Update, re-check and merge the next change. A change leaves the queue only when its check passes on the exact commit.
 - **Nightly release (daily).** Release and check the live test copy. A failure stops the loop until someone has diagnosed the cause.
 - **Plan gate (per goal).** New work enters only after I approve the plan, and no loop picks its own next feature. Everything inside an approved plan runs on its own, so deciding what gets built next is the one place I stay in the loop.
-- **Learning loop (weeks).** Each lesson becomes a dated written rule that every future agent reads. "Codex adds scope" (OpenAI's coding agent doing more than its task asked) became checklists reviewed in both directions. "Reviews never end" became the three-round rule. A blanket "yes" became word-for-word answers.
+- **Learning loop (weeks).** Each lesson becomes a dated written rule that every future agent reads. "Codex adds scope" (OpenAI's coding agent tended to add work nobody asked for and skip work that was asked for) became checklists that are checked for anything missing and for anything extra. "Reviews never end" became the three-round rule. A blanket "yes" became word-for-word answers.
 
 The coordinator itself doesn't loop. It starts builders, ends its turn, and wakes only when a builder reports, a check finishes, or I answer, so it can run all day without spending tokens (the units AI usage is billed in) while it waits.
 
@@ -104,13 +104,13 @@ A system made of agents has operations work of its own:
 - **Disk fills up.** Every task gets its own workspace. A guard checks free space before heavy jobs start, and a nightly cleanup removes finished workspaces.
 - **Spend is capped.** Every paid run, including test runs, has a cost estimate, a hard spending stop and my approval.
 
-## One day: December 5
+## One day: December 5, 2026
 
 On December 5, a release failed 2 of 35 checks on the deployed test copy. Under the rule against blind retries, a second-opinion agent read the Azure logs. It found an 11-second restart of the sign-in service, the first in two weeks, and a crash of the test browser, the first in 290 runs. Neither came from Threadbase's code. A small fix let the checks tolerate brief restarts, that night's release passed, and 13 reviewed changes then merged one by one.
 
-Overnight, an accuracy test of the document reader failed badly after spending $0.60 of its $8 cap. The diagnosis cost nothing and found three separate causes, none of them in the reader: an older safety hold, a drawing bug that turned see-through shapes into blank panels, and slow virus-scan results from Azure. Against corrected answer keys, every fact the reader accepted was right. The fixes were built and reviewed, and I approved one more run under the same cap.
+Overnight, an accuracy test of the document reader failed badly after spending $0.60 of its $8 cap. The diagnosis cost nothing, and none of what it found was in the reader. Most documents never finished, for three separate reasons. An earlier, stricter safety check stopped the test files that were meant to be politely refused before the new refusal step could handle them. A drawing bug turned see-through shapes into blank panels. Virus-scan results from Azure arrived slowly. The low scores came from the test's own answer key, which had mistakes such as words that weren't on the slide. Checked against a corrected key, every fact the reader accepted was right. The fixes were built and reviewed, and I approved one more run under the same cap.
 
-Each failure ended in a diagnosis, a fix and one decision for me, with no blind retries.
+Each failure ended in a diagnosis and a fix, with no blind retries, and only the accuracy test needed a decision from me.
 
 ## What I'd tell anyone building this way
 
