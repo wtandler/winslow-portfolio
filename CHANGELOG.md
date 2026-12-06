@@ -3,6 +3,13 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.0] - 2026-12-06
+
+### Added
+- A long-form article, "I built the team that builds my product. Most of the team is AI.", at `/projects/ai-agent-build-system`. It explains the AI-agent system that builds my program-management product, from rulebook and roles to review, releases and the owner's decisions. It is listed under Independent products and research as "Agent Build System".
+- Four diagrams in the article (request to release, who does what, review convergence, when the owner gets asked), drawn in the site's paper, ink and navy palette. Each opens at full size when tapped.
+- Two optional frontmatter fields for project entries: `longform: true` exempts a long-form article from the 1,400-word case-study limit, and `listTitle` sets a shorter name for the projects table while the page keeps its full headline.
+
 ## [0.3.8.3] - 2026-09-25
 
 ### Changed
