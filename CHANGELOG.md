@@ -3,6 +3,14 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.1] - 2026-12-06
+
+### Changed
+- The Agent Build System article has had an editorial pass. Its headings are plainer, each paragraph opens with its point, terms an outsider wouldn't know are explained, and repeated material is cut. Every fact and number is unchanged.
+- The article now names Threadbase and links to its case study. It states plainly that the build system is general: roles, review rules, loops and release gates don't depend on the product, and only the rulebook is specific to Threadbase. Hedged wording is removed throughout.
+- Fact corrections from the project records: every specification statement has a permanent ID, and about 355 of them are ranked Binding. The December 5, 2026 accuracy test now separates the three reasons documents didn't finish from the answer-key errors behind the low scores.
+- The Threadbase case study links to the article ("How Threadbase is built: Agent Build System").
+
 ## [0.3.9.0] - 2026-12-06
 
 ### Added
