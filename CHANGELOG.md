@@ -3,6 +3,11 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.3] - 2026-12-06
+
+### Changed
+- In the Agent Build System article, the history near the top now gives the reason for the build system. Each of the four earlier versions grew too complex for the models to handle without strict guardrails and a real build system, and feature-by-feature planning in the coding agent's plan mode failed. That showed the agent infrastructure had to scale with the product. The sentence crediting faster models for this version is removed.
+
 ## [0.3.9.2] - 2026-12-06
 
 ### Changed

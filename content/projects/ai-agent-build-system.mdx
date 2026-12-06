@@ -11,7 +11,9 @@ longform: true
 
 AI agents write all of the code for [Threadbase](/projects/threadbase). In about four months they have written, reviewed, tested and released 829 merged pull requests and more than 6,800 commits. I decide what the product should do, make the calls that need a person, and keep improving the system that does the rest.
 
-I started researching the concepts, the design and the outcomes the product had to deliver in August 2025, and over the next year I built and scrapped four versions. This fifth and final version started in August 2026, once the product and, more important, the build process were settled. Much of what made this version possible was how fast the models and agent harnesses (the software that lets a model work through a task on its own) improved. The process below, from a request to a live release, wasn't workable until they had.
+I started researching the concepts, the design and the outcomes the product had to deliver in August 2025, and over the next year I built and scrapped four versions. Each one hit the same wall. As the product grew, it got too complex for the models to handle without strict guardrails and a real build system. Agents added scope nobody asked for and changed rules that were already settled, and each time I had to rebuild.
+
+I had been planning one feature at a time in the coding agent's plan mode, where the agent proposes a plan before it writes code. When that failed, I saw that the agent infrastructure had to scale with the product, and that's when I got serious about building it. This fifth and final version started in August 2026, once the product and, more important, the build process were settled.
 
 The build system is general. Its roles, review rules, loops and release gates don't depend on the product, and only the rulebook is specific to Threadbase. I refined the system on Threadbase, and it runs Threadbase today.
 
