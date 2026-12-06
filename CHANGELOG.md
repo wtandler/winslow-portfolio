@@ -3,6 +3,11 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.2] - 2026-12-06
+
+### Changed
+- The Agent Build System article is now titled "Agent Build System" on its page, in the browser tab and in link previews, the same way other case studies use their product or project name. The old headline ("I built the team that builds my product. Most of the team is AI.") is gone, and the page no longer needs a separate `listTitle` for the projects table. The body is unchanged.
+
 ## [0.3.9.1] - 2026-12-06
 
 ### Changed
