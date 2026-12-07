@@ -3,6 +3,11 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.7] - 2026-12-06
+
+### Changed
+- In the Agent Build System article, the job-change paragraph no longer opens with "My job changed." It now starts directly with "I used to define every feature and component of Threadbase myself, one at a time."
+
 ## [0.3.9.6] - 2026-12-06
 
 ### Changed
