@@ -13,6 +13,8 @@ AI agents write all of the code for [Threadbase](/projects/threadbase). In about
 
 I used to define every feature and component of Threadbase myself, one at a time. Now I set the goals, objectives, constraints, budgets and deadlines, and I define the rules and process the agents work within. A coordinator agent runs everything else inside those boundaries and brings me only the decisions a person has to make.
 
+The process is open source as [Tandem](https://github.com/wtandler/tandem).
+
 ## Why I built it
 
 I started on Threadbase in August 2025 and scrapped four versions over the next year. All four failed because the product got too complex for the models to handle without strict guardrails. Agents added scope nobody asked for and changed rules I'd already decided, and each time I had to rebuild. Planning one feature at a time in the coding agent's plan mode stopped working as the product grew.
@@ -61,6 +63,6 @@ My answer is recorded word for word and applies only to that question. Early on 
 
 On December 5, a release failed 2 of 35 checks on the test copy. A second-opinion agent read the Azure logs and found an 11-second restart of the sign-in service, the first in two weeks, and a crash of the test browser, the first in 290 runs. Neither came from Threadbase's code. A small fix let the checks tolerate brief restarts, that night's release passed, and 13 reviewed changes then merged one by one.
 
-Overnight, an accuracy test of the document reader failed after spending $0.60 of its $8 cap. Most of the test documents never finished processing, for three separate reasons, and none of them were in the reader. The low scores came from the test's own answer key, which had mistakes such as words that weren't on the slide. Checked against a corrected key, every fact the reader accepted was right. The fixes were built and reviewed, and I approved one more run under the same cap, the only decision either failure needed from me.
+Overnight, an accuracy test of the document reader failed after spending $0.60 of its $8 cap. Most of the test documents never finished processing, for three separate reasons, and none of them were in the reader. The low scores were the test's fault: its answer key was wrong. Against a corrected key, every fact the reader accepted was right. The fixes were built and reviewed, and I approved one more run under the same cap, the only decision either failure needed from me.
 
 The process is open source as Tandem: [github.com/wtandler/tandem](https://github.com/wtandler/tandem)
