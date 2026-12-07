@@ -3,6 +3,11 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.4] - 2026-12-06
+
+### Changed
+- The Agent Build System article's second paragraph now says how my job changed. I used to define every feature and component of Threadbase myself and hand each one to an agent. Now I decide what the product should do and design and run the system that builds it. This replaces the earlier one-line description of my role.
+
 ## [0.3.9.3] - 2026-12-06
 
 ### Changed
