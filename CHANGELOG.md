@@ -3,6 +3,12 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.10] - 2026-12-07
+
+### Changed
+- The Agent Build System article now links to Tandem near the top as well as at the end, in a short paragraph after the description of my role.
+- In the article's December 5 section, the explanation of the accuracy test's low scores is shorter. It now says the scores were the test's fault because its answer key was wrong, and that every fact the reader accepted was right against a corrected key.
+
 ## [0.3.9.9] - 2026-12-07
 
 ### Added
