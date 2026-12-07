@@ -6,7 +6,7 @@ Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 ## [0.3.9.4] - 2026-12-06
 
 ### Changed
-- The Agent Build System article's second paragraph now says how my job changed. I used to define every feature and component of Threadbase myself and hand each one to an agent. Now I decide what the product should do and design and run the system that builds it. This replaces the earlier one-line description of my role.
+- The Agent Build System article's second paragraph now says how my job changed. I used to define every feature and component of Threadbase myself. Now I manage the system that builds it: I set the agents' rules, decide which agent does which job, tighten the reviews and release checks when something slips through, and step in only for decisions a person has to make. This replaces the earlier one-line description of my role.
 
 ## [0.3.9.3] - 2026-12-06
 
