@@ -3,6 +3,11 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.9] - 2026-12-07
+
+### Added
+- The Agent Build System article now ends with a link to Tandem, the open-source version of the process, at github.com/wtandler/tandem.
+
 ## [0.3.9.8] - 2026-12-07
 
 ### Changed
