@@ -10,6 +10,7 @@ Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 - Repeated material is cut: the three-round review cap, the blanket "yes" story and the diagram's decision points are each stated once. Section headings are plain subject heads, and the three reasons the accuracy test stalled are a numbered list.
 - The article's summary now describes the build system. It previously repeated a description of Threadbase.
 - Draft placeholders marked `[TK]` stand where figures are still needed: the as-of date for the pull request and commit counts, four operating measures, and the accuracy test score. These must be filled before release.
+- A second review's line edits are applied: the arithmetic is done for the pull request count (about seven a day), pointers such as "the second principle" and "its last line" name what they point to, and section headings are "The roles", "What the owner decides", "The loops and their exits" and "Running the agents". Two more `[TK]` placeholders are added, for the total number of rulebook statements and the number of go-live steps that are mine.
 
 ## [0.3.9.7] - 2026-12-06
 
