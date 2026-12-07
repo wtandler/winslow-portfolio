@@ -9,7 +9,9 @@ ownership: "Independent build"
 longform: true
 ---
 
-AI agents write all of the code for [Threadbase](/projects/threadbase). In about four months they have written, reviewed, tested and released 829 merged pull requests and more than 6,800 commits. I decide what the product should do, make the calls that need a person, and keep improving the system that does the rest.
+AI agents write all of the code for [Threadbase](/projects/threadbase). In about four months they have written, reviewed, tested and released 829 merged pull requests and more than 6,800 commits.
+
+My job changed. I used to define every feature and component of Threadbase myself, one at a time. Now I manage the system that builds it: I set the rules the agents work under, decide which agent does which job, tighten the reviews and release checks whenever something slips through, and step in only for the decisions a person has to make.
 
 I started researching the concepts, the design and the outcomes the product had to deliver in August 2025, and over the next year I built and scrapped four versions. Each one hit the same wall. As the product grew, it got too complex for the models to handle without strict guardrails and a real build system. Agents added scope nobody asked for and changed rules that were already settled, and each time I had to rebuild.
 
