@@ -3,6 +3,12 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.8] - 2026-12-07
+
+### Changed
+- The Agent Build System article is rewritten as a shorter, conversational piece of about 800 words, down from about 2,150. It covers why I built the system, the rulebook, the agents, the path from request to release, how review ends, what I decide, and the December 5 day. The step-by-step pipeline, the loops section, the operations section and the closing list of advice are removed. All four diagrams stay.
+- The article's summary now describes the build system. It previously repeated a description of Threadbase.
+
 ## [0.3.9.7] - 2026-12-06
 
 ### Changed

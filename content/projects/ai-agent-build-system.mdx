@@ -1,6 +1,6 @@
 ---
 title: "Agent Build System"
-summary: "I'm building Threadbase, an AI product for program management offices. It reads the documents a portfolio already produces (status decks, charters, memos), turns them into records of programs, risks, milestones and decisions, and tells leadership what's actually going on, including what a green status line is hiding."
+summary: "The system of AI agents that writes, reviews, tests and releases all of the code for Threadbase. In about four months it has merged 829 pull requests under a written rulebook, review by a model from a different AI lab, and automated release gates, and it brings me only the decisions a person has to make."
 date: 2026-08
 platforms: [Agent orchestration, Cross-lab review, Release gates]
 status: in-progress
@@ -9,121 +9,56 @@ ownership: "Independent build"
 longform: true
 ---
 
-AI agents write all of the code for [Threadbase](/projects/threadbase). In about four months they have written, reviewed, tested and released 829 merged pull requests and more than 6,800 commits.
+AI agents write all of the code for [Threadbase](/projects/threadbase). In about four months they've written, reviewed, tested and released 829 merged pull requests, about seven a day.
 
-I used to define every feature and component of Threadbase myself, one at a time. Now I manage the system that builds it. I set the goals, objectives, constraints, budgets and deadlines, and I define the rules and process the agents work within. A coordinator agent runs everything else inside those boundaries and brings me only the decisions a person has to make.
+I used to define every feature and component of Threadbase myself, one at a time. Now I set the goals, objectives, constraints, budgets and deadlines, and I define the rules and process the agents work within. A coordinator agent runs everything else inside those boundaries and brings me only the decisions a person has to make.
 
-I started researching the concepts, the design and the outcomes the product had to deliver in August 2025, and over the next year I built and scrapped four versions. Each one hit the same wall. As the product grew, it got too complex for the models to handle without strict guardrails and a real build system. Agents added scope nobody asked for and changed rules that were already settled, and each time I had to rebuild.
+## Why I built it
 
-I had been planning one feature at a time in the coding agent's plan mode, where the agent proposes a plan before it writes code. When that failed, I saw that the agent infrastructure had to scale with the product, and that's when I got serious about building it. This fifth and final version started in August 2026, once the product and, more important, the build process were settled.
+I started on Threadbase in August 2025 and scrapped four versions over the next year. All four failed because the product got too complex for the models to handle without strict guardrails. Agents added scope nobody asked for and changed rules I'd already decided, and each time I had to rebuild. Planning one feature at a time in the coding agent's plan mode stopped working as the product grew.
 
-The build system is general. Its roles, review rules, loops and release gates don't depend on the product, and only the rulebook is specific to Threadbase. I refined the system on Threadbase, and it runs Threadbase today.
+So before I started the fifth version in August 2026, I built the system that would build it. Its roles, review rules and release checks don't depend on the product. Only the rulebook is specific to Threadbase.
 
-## 1. Write the rulebook first
+## The rulebook
 
-After four rounds of trial and error, I wrote the specs first. It is 18 documents covering the domain model (what a program, risk, milestone or decision is), how records change over time, when to trust a recommendation, the analysis engine, every main screen, security, and verification. Every statement in them has a permanent ID that code, tests and reviews can cite, and about 355 of them are ranked Binding.
+I wrote the specs first. They're 18 documents that say what the product is and how it behaves: what a program, risk, milestone or decision is, how every main screen works, security, and how each piece gets verified. Every statement has a permanent ID that code, tests and reviews can cite. About 355 of them are ranked Binding, which means they must hold and change only with my sign-off.
 
-Each statement has one of three ranks. **Fixed** statements never change. **Binding** statements must hold and change only with my sign-off. **Guidance** can be set aside for any approach that still meets the Fixed and Binding statements.
+Where the rulebook is silent, on a framework or a name, the agent decides. Where it has a gap or contradicts itself, the agent has to ask me. Language models fill gaps confidently, and I don't want one inventing what the product means.
 
-Two principles govern how AI builders use the rulebook. Where it is silent, on a framework, a table layout or a name, the builder decides. Where it has a gap or a contradiction, the builder raises it with me as a defect and does not invent what the product means. The second principle matters most, because language models fill gaps confidently.
-
-## 2. Separate the roles
+## The agents
 
 [![Who does what](/images/ai-agent-build-system/2-roles.png)](/images/ai-agent-build-system/2-roles.png)
 
-Each role is a separate agent with one job:
+Each agent has one job. A planner breaks a goal into tasks, and nothing starts until I've approved the list. Builders each take one task, work in their own copy of the code, and can edit only the files the task allows. A coordinator hands out the work, routes review findings and merges finished changes, and it never edits product code itself. A translator works between me and the coordinator and turns technical reports into plain English.
 
-- **Coordinator:** breaks work into tasks, writes specs, starts builders, routes review findings, and merges finished changes. It never edits product code.
-- **Planner:** designs larger pieces of work and writes the task list I approve.
-- **Builders:** each takes one task, works in its own isolated copy of the code, and edits only the files its spec allows.
-- **Reviewers:** a model from a different AI lab checks each task, then a final review runs on the exact last commit. The repository won't merge anything without that recorded review.
-- **Second opinion:** when an approach keeps failing, a fresh model proposes a different design instead of another patch.
-- **The gate:** the final verifier is an automated test run that gives the same answer every time, so a release never rests on a model's opinion.
-- **Translator:** sits between me and the coordinator, turns technical reports into plain English, and turns stacks of questions into short decision cards.
+No agent approves its own work. A model from a different AI lab reviews every change, so the reviewer doesn't share the builder's training. The last check before a release is an automated test run, which gives the same answer every time.
 
-The strongest planning model plans, and faster, cheaper models build from a clear spec. A model from a different lab reviews, because two models from the same family miss the same things.
-
-## 3. From request to release
+## From request to release
 
 [![From request to release](/images/ai-agent-build-system/1-pipeline.png)](/images/ai-agent-build-system/1-pipeline.png)
 
-Every change follows the same path. In the diagram, amber diamonds are decision points, blue arrows move work forward, amber arrows send it back around a loop, and red arrows take it out of the loop.
+I state a goal in plain words and approve the plan. After that, changes merge one at a time, each only after its checks pass on the exact code being merged. Every night the latest version goes out to a test copy in Azure and about 35 checks run against it. If one fails, nothing is retried until the failure has been read and diagnosed. Every paid run has a cost estimate, a hard spending cap and my approval.
 
-- **Owner approves?** If not, the plan goes back for revision.
-- **Important finding?** If yes, the work goes back through build and review. If no, it moves on to the final review.
-- **Under 3 rounds?** If not, a fresh model drafts a different design, and I decide.
-- **Green on the exact commit?** If not, the work is fixed and re-checked before it merges.
-- **Live checks pass?** If not, the line stops until someone finds the cause.
-
-Every exit and every stop feeds the learning loop in section 6, which turns it into a written rule for the next plan.
-
-**Request and plan.** I state a goal in plain words, and nothing starts until I've seen the planner's task list. Each task lists its outcome, the rule IDs it implements, the obligations (specific behaviors) its tests must prove, the files it may edit, its dependencies, which model builds it, and how we'll know it's done.
-
-**Spec.** Each task's spec repeats those items in one template and adds what the builder must not do, the commands that must pass, and what to report back. The last line, which matters most, says that any unverified obligation means the task failed, so a builder can't report "done" with a caveat buried in the middle.
-
-**Build.** Each builder works on its own branch in its own workspace and opens a draft pull request (a proposed change waiting for review). Tasks that run in parallel touch different files, so they don't collide.
-
-**Land.** Changes merge one at a time. Each merge leaves the waiting changes out of date, so the next one is updated, re-checked, and merged only when its required check is green (passing) on that exact commit. I see screenshots of any screen change before it merges.
-
-**Release.** The gate reruns every test on the exact code being shipped, split across nine machines, and fails the release if any part is missing or ran against different code. A list of known gaps can shrink but never grow, so a release that opens a new gap fails. Every night the latest version goes out to a test copy in Azure, and about 35 checks run against it. A failed release isn't retried until someone has read and diagnosed the failure.
-
-**Go live.** Production has a 37-step written checklist, rehearsed end to end on a practice copy first. The few steps I have to do myself are one-time and short.
-
-## 4. Make review finish
+## How review ends
 
 [![Review has to converge](/images/ai-agent-build-system/3-review-loop.png)](/images/ai-agent-build-system/3-review-loop.png)
 
-AI reviewers will find something to say forever if you let them, so three rules make review end:
+AI reviewers keep raising findings for as long as they're asked to review, so I set three rules:
 
-- Every finding is tagged Important, Nit (minor) or Pre-existing (there before the change). Only Important findings block a merge: wrong or unsafe content, lost data, a broken rule, or a test that doesn't test what it claims. Nits are dropped, and pre-existing problems are logged as follow-ups.
-- Later reviews read only the new changes and never repeat a finding.
-- Review stops after three rounds. If the third round still finds something Important, a fresh model proposes a different design, and I review that plan.
+1. Only important findings block a change. That means wrong or unsafe content, lost data, a broken rule, or a test that doesn't test what it claims. Minor findings are dropped.
+2. Later reviews read only what's new and never repeat a finding.
+3. Review stops after three rounds. If the third round still finds something important, a fresh model proposes a different design and I decide.
 
-## 5. Ask the owner only what a person must decide
+## What I decide
 
 [![When the owner gets asked](/images/ai-agent-build-system/4-owner-decisions.png)](/images/ai-agent-build-system/4-owner-decisions.png)
 
-The agents make purely technical choices from the evidence. They ask me about what users will experience, cost, anything that can't be undone or that speaks for the organization, and changes to Binding statements. Each question reaches me as a numbered plain-English decision card with options and a recommendation, answerable in one tap.
+The agents make technical choices themselves. They ask me about what users will experience, cost, anything that can't be undone, and changes to Binding rules. Each question arrives as a short card with options and a recommendation, and I can answer in one tap.
 
-My answer goes into the plan word for word, with the date, because of an early mistake. I answered a long list of questions with "yes to everything else," and the system recorded that as an open-ended exception that went further than I meant. Now each answer applies only to the question it answered.
-
-## 6. Give every loop an exit
-
-The system runs on five loops, all shown in the section 3 diagram, on cycles from minutes to weeks. Each loop has an exit: a stop condition, a cap, or a person who has to approve.
-
-- **Build, review, fix (minutes).** Repeats while Important findings remain, for at most three rounds.
-- **Merge queue (hours).** Update, re-check and merge the next change. A change leaves the queue only when its check passes on the exact commit.
-- **Nightly release (daily).** Release and check the live test copy. A failure stops the loop until someone has diagnosed the cause.
-- **Plan gate (per goal).** New work enters only after I approve the plan, and no loop picks its own next feature. Everything inside an approved plan runs on its own, so deciding what gets built next is the one place I stay in the loop.
-- **Learning loop (weeks).** Each lesson becomes a dated written rule that every future agent reads. "Codex adds scope" (OpenAI's coding agent added work nobody asked for and skipped work that was asked for) became checklists that are checked for anything missing and for anything extra. "Reviews never end" became the three-round rule. A blanket "yes" became word-for-word answers.
-
-The coordinator itself doesn't loop. It starts builders, ends its turn, and wakes only when a builder reports, a check finishes, or I answer, so it can run all day without spending tokens (the units AI usage is billed in) while it waits.
-
-## 7. Keep the agents running
-
-A system made of agents has operations work of its own:
-
-- **Context runs out.** A model can hold only so much of a conversation at once. When the coordinator fills up, it writes a handoff of open work and pending decisions, and a fresh coordinator picks up from it. The translator watches for this and makes the swap unprompted.
-- **Disk fills up.** Every task gets its own workspace. A guard checks free space before heavy jobs start, and a nightly cleanup removes finished workspaces.
-- **Spend is capped.** Every paid run, including test runs, has a cost estimate, a hard spending stop and my approval.
+My answer is recorded word for word and applies only to that question. Early on I answered a long list of questions with "yes to everything else," and the system recorded that as an open-ended exception that went further than I meant.
 
 ## One day: December 5, 2026
 
-On December 5, a release failed 2 of 35 checks on the deployed test copy. Under the rule against blind retries, a second-opinion agent read the Azure logs. It found an 11-second restart of the sign-in service, the first in two weeks, and a crash of the test browser, the first in 290 runs. Neither came from Threadbase's code. A small fix let the checks tolerate brief restarts, that night's release passed, and 13 reviewed changes then merged one by one.
+On December 5, a release failed 2 of 35 checks on the test copy. A second-opinion agent read the Azure logs and found an 11-second restart of the sign-in service, the first in two weeks, and a crash of the test browser, the first in 290 runs. Neither came from Threadbase's code. A small fix let the checks tolerate brief restarts, that night's release passed, and 13 reviewed changes then merged one by one.
 
-Overnight, an accuracy test of the document reader failed badly after spending $0.60 of its $8 cap. The diagnosis cost nothing, and none of what it found was in the reader. Most documents never finished, for three separate reasons. An earlier, stricter safety check stopped the test files that were meant to be politely refused before the new refusal step could handle them. A drawing bug turned see-through shapes into blank panels. Virus-scan results from Azure arrived slowly. The low scores came from the test's own answer key, which had mistakes such as words that weren't on the slide. Checked against a corrected key, every fact the reader accepted was right. The fixes were built and reviewed, and I approved one more run under the same cap.
-
-Each failure ended in a diagnosis and a fix, with no blind retries, and only the accuracy test needed a decision from me.
-
-## What I'd tell anyone building this way
-
-The models matter less than the rules around them. These are the rules I'd start with on any product:
-
-1. Write the rules before the code, and give each one a permanent ID.
-2. Make gaps come back as questions, so no agent invents what the product means.
-3. Separate the roles. The writer never approves its own work, and the final check is a test, not an opinion.
-4. Review with a model from a different lab, and cap the review rounds.
-5. Treat "unverified" as "failed."
-6. Ask the owner only what a person must decide, and record the answers word for word.
-7. Give every loop an exit.
-8. Plan for running the agents themselves: context, disk and spend.
+Overnight, an accuracy test of the document reader failed after spending $0.60 of its $8 cap. Most of the test documents never finished processing, for three separate reasons, and none of them were in the reader. The low scores came from the test's own answer key, which had mistakes such as words that weren't on the slide. Checked against a corrected key, every fact the reader accepted was right. The fixes were built and reviewed, and I approved one more run under the same cap, the only decision either failure needed from me.
