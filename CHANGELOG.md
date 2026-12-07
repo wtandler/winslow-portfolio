@@ -3,6 +3,11 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.6] - 2026-12-06
+
+### Changed
+- In the Agent Build System article, the rulebook section now opens by saying that this time the specification came first, written from what four rounds of trial and error had taught me.
+
 ## [0.3.9.5] - 2026-12-06
 
 ### Changed
