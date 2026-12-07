@@ -3,6 +3,11 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.5] - 2026-12-06
+
+### Changed
+- The job-change paragraph in the Agent Build System article now describes my role correctly. I set the goals, objectives, constraints, budgets and deadlines, and I define the rules and process the agents work within. A coordinator agent runs everything else inside those boundaries and brings me only the decisions a person has to make. The previous wording said I decide which agent does which job, which I don't.
+
 ## [0.3.9.4] - 2026-12-06
 
 ### Changed
