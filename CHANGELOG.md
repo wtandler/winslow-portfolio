@@ -3,6 +3,14 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.8] - 2026-12-07
+
+### Changed
+- The Agent Build System article is rewritten against the Second Order voice rules. It now opens with its claim (four versions failed for one reason, the fifth held because the rules came before the code), puts the December 5 day ahead of the rule sections as the evidence, and ends on a "What isn't proven" section with three tests in place of the closing list of advice.
+- Repeated material is cut: the three-round review cap, the blanket "yes" story and the diagram's decision points are each stated once. Section headings are plain subject heads, and the three reasons the accuracy test stalled are a numbered list.
+- The article's summary now describes the build system. It previously repeated a description of Threadbase.
+- Draft placeholders marked `[TK]` stand where figures are still needed: the as-of date for the pull request and commit counts, four operating measures, and the accuracy test score. These must be filled before release.
+
 ## [0.3.9.7] - 2026-12-06
 
 ### Changed
