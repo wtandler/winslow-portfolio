@@ -63,6 +63,6 @@ My answer is recorded word for word and applies only to that question. Early on 
 
 On December 5, a release failed 2 of 35 checks on the test copy. A second-opinion agent read the Azure logs and found an 11-second restart of the sign-in service, the first in two weeks, and a crash of the test browser, the first in 290 runs. Neither came from Threadbase's code. A small fix let the checks tolerate brief restarts, that night's release passed, and 13 reviewed changes then merged one by one.
 
-Overnight, an accuracy test of the document reader failed after spending $0.60 of its $8 cap. Most of the test documents never finished processing, for three separate reasons, and none of them were in the reader. The low scores were the test's fault: its answer key was wrong. Against a corrected key, every fact the reader accepted was right. The fixes were built and reviewed, and I approved one more run under the same cap, the only decision either failure needed from me.
+Overnight, an accuracy test of the document reader failed after spending $0.60 of its $8 cap. Most of the test documents never finished processing, for three separate reasons, and none of them were in the reader. The low scores came from errors in the test's answer key. Against a corrected key, every fact the reader accepted was right. The fixes were built and reviewed, and I approved one more run under the same cap, the only decision either failure needed from me.
 
 The process is open source as Tandem: [github.com/wtandler/tandem](https://github.com/wtandler/tandem)
