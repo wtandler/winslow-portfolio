@@ -3,6 +3,11 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.11] - 2026-12-07
+
+### Changed
+- In the Agent Build System article's December 5 section, the line about the accuracy test's low scores now reads "The low scores came from errors in the test's answer key."
+
 ## [0.3.9.10] - 2026-12-07
 
 ### Changed
