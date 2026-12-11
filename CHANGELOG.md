@@ -3,6 +3,14 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.12] - 2026-12-11
+
+### Added
+- Skills Bazaar case study, covering the Copilot skills registry and its December rollout plan.
+
+### Changed
+- Simplified copy across the homepage, projects index, contact page, footer, social preview, and nine existing case studies.
+
 ## [0.3.9.11] - 2026-12-07
 
 ### Changed
