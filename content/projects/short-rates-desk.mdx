@@ -1,10 +1,10 @@
 ---
 title: Short Rates Desk
-summary: An independent AI research project for U.S. rates that publishes morning and close notes from public market data, prediction markets, dealer surveys, and Street commentary.
+summary: An independent AI research project for U.S. rates that publishes a morning and a close brief for short-rates traders from public market data, prediction markets, and Street commentary. A model from a different AI lab must pass each brief's facts before it publishes.
 date: 2026-05
-updated: 2026-08
+updated: 2026-12
 platforms: [Independent research, AI synthesis, U.S. rates, Cross-model review]
-stack: [Python, Next.js, TypeScript, PostgreSQL, Neon, Anthropic Claude, OpenAI, GitHub Actions, Vercel, Resend]
+stack: [Python, Next.js, TypeScript, PostgreSQL, Neon, Modal, Anthropic Claude, OpenAI, OpenRouter, GitHub Actions, Vercel, Resend]
 status: live
 category: independent
 ownership: "Independent build"
@@ -18,38 +18,58 @@ A rates portfolio manager (PM) forms a view on Fed policy and rates each morning
 
 ## The Product Decision
 
-I grouped the sources into four views and built the product around where they disagree:
+The product is a brief published twice each trading day, at about 7:00 AM and 4:15 PM ET, written the way a senior short-rates trader writes for other traders. The first version was a dashboard of panels that compared markets, dealers, the Street, and my own model. The home page is now the brief itself.
 
-* What **markets** say: Polymarket and Kalshi odds on Fed / CPI / NFP.
-* What **dealers** say: the NY Fed's Survey of Market Expectations.
-* What the **Street** is writing: bank desks, economists, independent researchers.
-* What the **data** says: my own model.
+I set four rules for it:
 
-The product shows where the four disagree, using only public data, so a PM can see the disagreements without doing the morning reading.
+1. Fed decisions, minutes, and speeches lead on the day they come out.
+2. Official releases are the evidence. Commentary shows what the market is discussing, and its numbers are checked against the release.
+3. The desk's view is stated against what is priced, in the contracts concerned and in basis points.
+4. Length follows the day, usually 300 to 600 words. A view that has not changed is not restated.
 
 ## What It Does
 
-* **Today's View**: my model's forecast and a one-paragraph explanation, written in the voice of a senior strategist.
-* **Consensus vs Our View**: Markets / Dealers / Street / Our Model, side by side, with divergence flags.
-* **Event Feed**: a real-time feed of Fed events, data releases, rate moves, and new research in time order, each summarized by AI with a link to its source.
-* **Prediction Markets**: Kalshi and Polymarket probability bars on the relevant contracts.
-* **Street Synthesis**: firm-by-firm positioning (Barclays / Goldman / JPM / …) with consensus-vs-divergence flags.
-* **Morning and Close Notes**: twice-daily synthesis (7:00 AM ET pre-open, 4:15 PM ET post-close), emailed to subscribers.
+[![The Today page with the close brief of December 16, 2026](/images/short-rates-desk/today.png)](/images/short-rates-desk/today.png)
+
+* **Today**: the latest morning or close brief under a ribbon of SOFR, the 10-year yield, the Treasury's cash balance, and the Fed's overnight reverse repo balance, with a countdown to the next scheduled releases.
+* **Calendar**: market-moving releases with verified actual and previous values, each linked to its publisher.
+* **Markets**: money-market rates, the Treasury curve, and spreads, with each print marked fresh or stale.
+* **Archive**: the 60 most recent briefs.
 
 ## Sourcing and Checking
 
-Most of the work went into collecting and summarizing public sources reliably. Pulling structured signal from DTCC, OFR, FINRA TRACE, NY Fed percentiles, prediction-market APIs, and free-form sell-side commentary means a custom adapter per source and a clustering step to dedupe the same idea showing up in ten places.
+Most of the work went into collecting public sources reliably. Pulling structured data from DTCC, OFR, FINRA TRACE, the NY Fed, prediction-market APIs, and free-form commentary means a custom adapter per source and a clustering step to dedupe the same idea showing up in ten places.
 
-Every summarized claim links to its source, because a PM will not trust a number they cannot trace. The model work runs in tiers with a cross-model check: Claude Haiku for fast, event-driven Tier 1 synthesis, Claude Opus for the scheduled morning/close notes and position extraction, and a GPT pass as cross-model confirmation on Tier 1 outputs before anything publishes.
+Claude Opus writes each brief from a dated packet of evidence. A GPT model from a different lab then checks the facts and cannot rewrite the brief. A brief passes only if the checker has:
 
-## Current Work
+1. Reviewed every sentence, table cell, and heading.
+2. Tied every number to its source fields with a calculation, which code then recomputes.
+3. Confirmed every clock time is in Eastern time and matches the source's timestamp.
 
-I am extending the review process beyond fact checking with a senior trader critique that challenges each note's market view, trade logic, risks, supporting evidence, and what would change the conclusion.
+If the check fails, the writer corrects the flagged sentences and the whole brief is checked again, up to two times. If it still fails, the brief is held. The database will not publish text without a passing check of that exact text.
+
+Smaller jobs use cheaper models. Claude Haiku summarizes commentary. Small models tag which event a piece of commentary belongs to through a fallback chain: if one model fails, the next is tried, and the log records which one answered.
+
+## Records, Cost, and Evals
+
+* **Replay.** Every request to a model and every reply is stored with a fingerprint and linked to the step before it. A rerun reuses the saved replies and makes no new paid call. Each published brief carries the fingerprints of its evidence packet, its text, and its fact check.
+* **Cost per note.** Before each call the system reserves the call's full possible cost against that note's budget, including earlier attempts. The target is about $5 per finished note, and a note that would pass $20 is held.
+* **Evals on every change.** Eleven test cases run on every pull request, and a failure blocks the merge. One case holds five market-mechanics errors that reached published notes and confirms a gate now holds a note that contains them. Others cover instructions hidden in pasted research and copying more than 30 consecutive words from a source.
+* **Prompt changes are compared.** Before I shortened the writer's brief on October 31, 2026, old and new drafts were written from the last six notes' exact inputs. Blind comparison preferred the new draft in four of six.
+
+## When It Breaks
+
+The changelog has 108 dated entries since May 2026. Each fix records what failed, since when, the cause, and the change. Two examples:
+
+* **July 7 to 9, 2026.** Every scheduled note failed. The writer's reasoning used the whole reply budget and left no text. A watchdog opened an issue for each missed slot. I raised the budget, lowered the reasoning setting, and replayed the July 9 morning slot to confirm a note published.
+* **November 27, 2026.** Both notes were drafted, both fact checks stopped at the 600-second limit, and neither note published. I lowered the checker's reasoning setting and tested it on a saved note and three copies with a planted error each: a reversed rate move, a reversed reading of the Fed minutes, and a wrong release date. It passed the original and rejected all three in 183 to 228 seconds each.
+
+After each brief publishes, a scheduled agent reads it on the live site the way the desk would and files a dated review. A ledger counts recurring problems, and a problem seen three or more times is a candidate for a change. This review does not gate publication.
 
 ## The Architecture
 
-A Python worker collects sources, groups duplicates, writes the summaries and notes, and saves them to Postgres (Neon). The Next.js site on Vercel only reads from Postgres, which keeps pages fast. GitHub Actions runs every scheduled job, so there are no servers to keep running. Email goes out through Resend. There's an admin research-intake console behind HTTP Basic Auth for pasting, uploading, and overriding failed notes.
+A Python worker collects sources, groups duplicates, writes and checks the briefs, and saves them to Postgres (Neon). The Next.js site on Vercel only reads from Postgres, which keeps pages fast. Modal runs the scheduled jobs: one dispatcher wakes every minute, reads a schedule, and starts each job. GitHub Actions runs the tests and evals on every pull request and keeps manual fallbacks for the scheduled jobs. Alerts go out by email through Resend. There's an admin research-intake console behind HTTP Basic Auth for pasting, uploading, and overriding failed notes.
 
 ## Building with AI
 
-I built the first version in a weekend with Claude Code, using the workflow I developed on Threadbase. AI summarization lets one person cover reading that a research desk would normally split across several people.
+I built the first version in a weekend with Claude Code, using the workflow I developed on Threadbase, and have since used Claude Code and Codex for changes. In late October 2026 each note went through a writer, an argument reviewer, a fact checker, a reader, and a reviser. On November 24 I cut the scheduled notes to one writer and one fact check with limited corrections.
