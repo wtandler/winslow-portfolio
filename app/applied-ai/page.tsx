@@ -44,6 +44,10 @@ export default function AppliedAIPage() {
         <h1 className="mb-4 text-2xl font-medium tracking-tight sm:text-3xl">
           Applied AI
         </h1>
+        <p className="mb-4 text-[var(--text-secondary)]">
+          For one live AI system and two in development, I show what I measured,
+          what it cost, which errors the checks missed, and how I caught them.
+        </p>
         <nav
           aria-label="On this page"
           className="prose flex flex-wrap gap-x-4 gap-y-2 text-sm sm:gap-x-5"
