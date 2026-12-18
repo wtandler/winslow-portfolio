@@ -5,7 +5,7 @@ import { CATEGORY_LABELS, VALID_CATEGORIES } from "@/lib/status";
 export const metadata = {
   title: "Products and case studies",
   description:
-    "Case studies of AI products for enterprise change and program management, built in the Microsoft ecosystem and owned through production.",
+    "Case studies of AI products for enterprise change and program management, including prototypes and live systems built in the Microsoft ecosystem.",
 };
 
 export default function ProjectsPage() {
@@ -32,8 +32,9 @@ export default function ProjectsPage() {
         </p>
         <p className="text-sm" style={{ color: "var(--text-tertiary)" }}>
           On every product here I set the direction, design the system, write
-          the requirements and acceptance criteria, test, decide releases, and
-          run it in production. Coding agents write and maintain the code.
+          the requirements and acceptance criteria, test, and decide releases.
+          I also run the products marked Live. Coding agents write and maintain
+          the code.
         </p>
       </div>
 
