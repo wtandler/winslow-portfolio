@@ -10,6 +10,7 @@ category: enterprise
 ownership: "Independent build for enterprise change portfolios"
 priority: 70
 url: https://threadbase.co
+urlLabel: Threadbase website
 ---
 
 ## The Problem
@@ -25,17 +26,17 @@ I designed Threadbase to report findings without waiting for a question. It read
 
 ## What I Owned
 
-Threadbase is an independent build, designed for the enterprise change portfolios I work in professionally. I own the product vision, the system design, the specification, the build direction, and the deployment.
+Threadbase is an independent build, designed for the enterprise change portfolios I work in professionally. I own the product vision, the system design, the specification, the build direction, and deployment to the test environment.
 
 ## What Is Built
 
-The core workflow is deployed on Azure. In production today:
+Threadbase runs in a private Azure development environment with nightly checks. I’m preparing the internal alpha.
 
-1. Document ingestion with malware and credential scanning.
-2. Claim extraction that records the source page for every claim.
-3. A review queue for disputed or incomplete findings, ranked the same way on every run.
-4. Publication gates that assign each finding a confidence band based on its evidence.
-5. A leadership view that opens with what changed and what needs attention.
+1. The upload process checks files for malware, passwords, and keys.
+2. The document reader links extracted claims to their source pages.
+3. The review queue lists conflicting readings and facts that need a check.
+4. The system records a confidence band for each assessed recommendation and checks whether it qualifies for publication.
+5. The home page shows what changed and what needs review.
 
 I am now building executive briefings and analysis across portfolios. A leader will be able to get from any finding to its source page in two clicks.
 
@@ -50,7 +51,7 @@ Four controls make every finding checkable:
 
 ## AI-Native Delivery
 
-I write the specification before any code. It lists every guarantee the product makes, and each guarantee has at least one automated check that runs against a clean copy of the code and against the deployed system. Coding agents build to that specification. One command runs every check, and the CI pipeline runs the same command.
+I write the specification before any code. It lists every guarantee the product makes, and each guarantee has at least one automated check that runs against a clean copy of the code and against the private Azure development environment. Coding agents build to that specification. One command runs every check, and the CI pipeline runs the same command.
 
 How Threadbase is built: [Agent Build System](/projects/ai-agent-build-system).
 
