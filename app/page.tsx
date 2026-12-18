@@ -34,6 +34,13 @@ export default function HomePage() {
           requirements, test the work, decide what ships, and support it after
           launch.
         </p>
+        <Link
+          href="/applied-ai"
+          className="mt-4 inline-block text-sm underline underline-offset-2"
+          style={{ color: "var(--accent)" }}
+        >
+          Applied AI
+        </Link>
       </header>
 
       {/* Front matter: collapsible platform note */}
