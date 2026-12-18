@@ -45,8 +45,9 @@ export default function AppliedAIPage() {
           Applied AI
         </h1>
         <p className="mb-4 text-[var(--text-secondary)]">
-          For one live AI system and two in development, I show what I measured,
-          what it cost, which errors the checks missed, and how I caught them.
+          Short Rates Desk is live. Threadbase and Response Desk are in
+          development. For each, I list what I measured, what it cost and what
+          my checks missed.
         </p>
         <nav
           aria-label="On this page"
