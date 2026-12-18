@@ -46,8 +46,7 @@ export default function AppliedAIPage() {
         </h1>
         <p className="mb-4 text-[var(--text-secondary)]">
           Short Rates Desk is live. Threadbase and Response Desk are in
-          development. For each, I list what I measured, what it cost and what
-          my checks missed.
+          development.
         </p>
         <nav
           aria-label="On this page"
