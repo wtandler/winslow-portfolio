@@ -26,10 +26,13 @@ I designed Threadbase to report findings without waiting for a question. It read
 
 ## Organizing Around AI
 
-I built Threadbase to reorganize portfolio reporting around AI. Adding AI to the existing process would mean each program drafting its status report faster while someone still assembles the portfolio view from those reports. In Threadbase the AI does the reading and people check its work:
+Adding AI to a legacy process makes an inefficient process modestly better. Rebuilding the process around AI produces much larger gains, because AI makes possible work that no one could do before. Legacy processes were tuned to how people behave and work: each program summarizes itself in a status report because no leader can read every deck, assessment and transcript. AI removes many of those limits. The best models work best when given a goal and few instructions, and the same holds for an organization: it gains most when its work is arranged around what AI can do.
 
-1. **The AI accepts the facts it is sure of.** It accepts a fact when its own checks leave nothing in question and its stated confidence is at least a level set in Threadbase's settings, 90% by default. Every other fact goes to a person in the review queue, with the source passage beside it. A person can reverse any fact the AI accepted.
-2. **The AI proposes the structure.** It finds record types and entities in the documents and proposes them, and a person approves each one before it enters the record. Nobody has to define the categories before Threadbase can read the documents.
+Felix Rieseberg, an engineering manager on Claude at Anthropic, sorts ambition with AI into [four kinds](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/): speed, the same work in less time; altitude, working toward the outcome behind the task; depth, working the way a field-leading expert would, from the underlying data with their tools; and range, drawing on fields the task did not ask for. He writes for a person working with a model. Threadbase applies altitude and depth to the organization:
+
+1. **Altitude.** The organization sets standing objectives in Threadbase's admin settings, in its own words, for what it wants watched. An objective names no risk type or threshold. When new evidence arrives or a scheduled check comes due, the AI decides what needs attention, investigates, and records its findings with the evidence against them and its open questions. It also proposes the record types and entities it finds in the documents, and a person approves each one before it enters the record, so nobody has to define the categories first.
+2. **Depth.** The AI reads the source pages themselves: the page image and every text block, table cell, chart value and diagram node the file holds. Each fact is then checked outside the reading: code confirms its words are on the page, and a model answers the fact's question again with the value hidden.
+3. **The AI accepts the facts it is sure of.** It accepts a fact when its own checks leave nothing in question and its stated confidence is at least a level set in Threadbase's settings, 90% by default. Every other fact goes to a person in the review queue, with the source passage beside it. A person can reverse any fact the AI accepted.
 
 ## Role
 
