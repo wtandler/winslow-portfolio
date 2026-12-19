@@ -26,7 +26,7 @@ I built the tool to check and update answers first and to draft second. Four dec
 
 The answers are read by a person before anything goes out, so the tool does not have to fill every blank. Where the sources are silent, it leaves a marked gap.
 
-## What It Does
+## Features
 
 * **Import.** It reads the investor's Word or Excel questionnaire and lists any row it could not read as a question.
 * **Sort.** Each question starts as approved language, a possible match that nobody has checked yet, approved language with updated figures, or a first pass.
@@ -35,7 +35,7 @@ The answers are read by a person before anything goes out, so the tool does not 
 * **Export.** Final answers go into the investor's own file, and nothing internal is added.
 * **Record.** Each answer keeps its history: every change, the team, the time, and the returned file. Final wording is saved to the answer library for the next request.
 
-## How I Tested It
+## Testing
 
 I ran two reviews in December 2026, both with invented investors and public documents.
 
@@ -56,7 +56,7 @@ The second review ran the same files with the real model, GPT-6 Luna at low reas
 * Asked again in a fresh workspace, only 5 of 16 new answers came back word for word the same.
 * A matched question took about 1.4 seconds and a new answer about 10 seconds.
 
-## What Changed After Testing
+## Changes After Testing
 
 Two sets of fixes merged on December 17, 2026:
 

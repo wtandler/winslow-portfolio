@@ -27,8 +27,9 @@ export default function ProjectsPage() {
         <p className="mb-4" style={{ color: "var(--text-secondary)" }}>
           Case studies of products I have built. The enterprise work is change
           and program management tooling on Microsoft platforms. The
-          independent work is a rates research site, a weekly research
-          briefing, and a platform for volunteer nurse chapters.
+          independent work is a rates research site, a platform for volunteer
+          nurse chapters, and a research briefing written by an agent pipeline
+          that I published from June to September 2026 and have paused.
         </p>
         <p className="text-sm" style={{ color: "var(--text-tertiary)" }}>
           On every product here I set the direction, design the system, write

@@ -15,19 +15,19 @@ I used to define every feature and component of Threadbase myself, one at a time
 
 The process is open source as [Tandem](https://github.com/wtandler/tandem).
 
-## Why I built it
+## Background
 
 I started on Threadbase in August 2025 and scrapped four versions over the next year. All four failed because the product got too complex for the models to handle without strict guardrails. Agents added scope nobody asked for and changed rules I'd already decided, and each time I had to rebuild. Planning one feature at a time in the coding agent's plan mode stopped working as the product grew.
 
 So before I started the fifth version in August 2026, I built the system that would build it. Its roles, review rules and release checks don't depend on the product. Only the rulebook is specific to Threadbase.
 
-## The rulebook
+## The Rulebook
 
 I wrote the specs first. They're 18 documents that say what the product is and how it behaves: what a program, risk, milestone or decision is, how every main screen works, security, and how each piece gets verified. Every statement has a permanent ID that code, tests and reviews can cite. About 355 of them are ranked Binding, which means they must hold and change only with my sign-off.
 
 Where the rulebook is silent, on a framework or a name, the agent decides. Where it has a gap or contradicts itself, the agent has to ask me. Language models fill gaps confidently, and I don't want one inventing what the product means.
 
-## The agents
+## The Agents
 
 [![Who does what](/images/ai-agent-build-system/2-roles.png)](/images/ai-agent-build-system/2-roles.png)
 
@@ -35,13 +35,13 @@ Each agent has one job. A planner breaks a goal into tasks, and nothing starts u
 
 No agent approves its own work. A model from a different AI lab reviews every change, so the reviewer doesn't share the builder's training. The last check before a release is an automated test run, which gives the same answer every time.
 
-## From request to release
+## From Request to Release
 
 [![From request to release](/images/ai-agent-build-system/1-pipeline.png)](/images/ai-agent-build-system/1-pipeline.png)
 
 I state a goal in plain words and approve the plan. After that, changes merge one at a time, each only after its checks pass on the exact code being merged. Every night the latest version goes out to a test copy in Azure and about 35 checks run against it. If one fails, nothing is retried until the failure has been read and diagnosed. Every paid run has a cost estimate, a hard spending cap and my approval.
 
-## How review ends
+## Review Limits
 
 [![Review has to converge](/images/ai-agent-build-system/3-review-loop.png)](/images/ai-agent-build-system/3-review-loop.png)
 
@@ -51,7 +51,7 @@ AI reviewers keep raising findings for as long as they're asked to review, so I 
 2. Later reviews read only what's new and never repeat a finding.
 3. Review stops after three rounds. If the third round still finds something important, a fresh model proposes a different design and I decide.
 
-## What I decide
+## Owner Decisions
 
 [![When the owner gets asked](/images/ai-agent-build-system/4-owner-decisions.png)](/images/ai-agent-build-system/4-owner-decisions.png)
 
@@ -59,7 +59,7 @@ The agents make technical choices themselves. They ask me about what users will 
 
 My answer is recorded word for word and applies only to that question. Early on I answered a long list of questions with "yes to everything else," and the system recorded that as an open-ended exception that went further than I meant.
 
-## One day: December 5, 2026
+## One Day: December 5, 2026
 
 On December 5, a release failed 2 of 35 checks on the test copy. A second-opinion agent read the Azure logs and found an 11-second restart of the sign-in service, the first in two weeks, and a crash of the test browser, the first in 290 runs. Neither came from Threadbase's code. A small fix let the checks tolerate brief restarts, that night's release passed, and 13 reviewed changes then merged one by one.
 

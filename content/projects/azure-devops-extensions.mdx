@@ -16,15 +16,15 @@ priority: 80
 
 Change and program leaders across 14 divisions run their portfolios on Azure DevOps Boards, and two tasks there took the most manual work. First, writing a standardized change assessment meant re-entering information already in work items, about 150-200 hours of data entry a month across the organization. Second, nothing showed who was committed to which program over the next 12 months, which leaders asked about every planning cycle.
 
-## What I Noticed
+## Observation
 
 Neither problem had a product request attached to it. The assessment burden was distributed across many people, so no single team felt it enough to escalate, and the capacity question was answered with spreadsheets rebuilt for each planning cycle. I knew where the manual work was because both extensions build on [Pathfinder](/projects/pathfinder), the change-management system I built and ran at Microsoft from 2020 to January 2024. Pathfinder's main limit was that every team had to enter data in one shared taxonomy. With the extensions, teams work in Azure DevOps in their own terms, and AI maps their work to the taxonomy that reporting needs.
 
-## What I Owned
+## Role
 
 I found the business problems with change and program leaders, proposed both products, designed the workflows, directed implementation, launched the extensions, and continue to own compliance, support, maintenance, and product changes.
 
-## What Shipped
+## Deliverables
 
 **Change assessment extension.** Azure AI Foundry drafts each work item's change classification against the live governed taxonomy, a person reviews and approves it, and the plan saves atomically to Dataverse with source links and drift detection. Creation time dropped to under a minute per assessment, saving roughly 150-200 hours of monthly data entry across the 14 divisions. Built in about a week in June 2026 and live in July.
 
