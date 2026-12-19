@@ -16,7 +16,7 @@ Paper-and-ink look with a restrained product-site finish: warm paper background,
 
 ## Copy voice
 
-Plain, simple, straightforward. No pithy one-liners, no engineered punchlines, no em/en dashes, no consultant cliches. The hero states the professional positioning in first person (who Winslow works with, what he owns), per the alignment brief; it does not describe the site. Case studies are first person and honest about tradeoffs. Enterprise case studies follow a standard reader journey: problem, what I noticed, product decision, what I owned, what shipped, results, Microsoft ecosystem fit, AI-native delivery, ongoing ownership.
+Plain, simple, straightforward. No pithy one-liners, no engineered punchlines, no em/en dashes, no consultant cliches. The hero states the professional positioning in first person (who Winslow works with, what he owns), per the alignment brief; it does not describe the site. Case studies are first person and honest about tradeoffs. Enterprise case studies follow a standard reader journey, with these section headers: The Problem, Observation, The Product Decision, Role, Deliverables, Results, Microsoft Ecosystem Fit, AI-Native Delivery, Ongoing Ownership. Section headers in every case study are short labels that name the topic ("Goal", "Pipeline", "Editing Cost"), not sentences or claims, and are written in title case: every major word capitalized, small words (a, an, and, the, of, to, in, on, for, with) lowercase unless first.
 
 Writing rules for all `content/` prose (modeled on Winslow's own writing: conclusion first, then enumerated reasons with numbers):
 

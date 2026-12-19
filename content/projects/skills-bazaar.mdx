@@ -18,7 +18,7 @@ That was the problem behind Skills Bazaar. A skill packages the instructions and
 
 I built an internal store where people can publish skills from chat and use them in Microsoft 365 Copilot Cowork or GitHub Copilot. Adding, using, or removing a skill takes one click each. The service keeps track of which version each user chose and checks whether it can still be used.
 
-## Product decision
+## Product Decision
 
 I started with a GitHub catalog because Git already had version history. That was useful to the people maintaining the catalog, but it put Git and packaging work in front of business users. Adding a separate storefront would have left us syncing two systems.
 
@@ -38,7 +38,7 @@ The store leaves the user out of the installation details. In GitHub Copilot, a 
 
 We also wanted enough usage information to see whether a skill was being used without storing what someone asked it to do. The service records limited events, such as the skill, time, and outcome, and rejects prompts, responses, and conversation text. Usage counts are hidden until at least five different people have contributed.
 
-## Rollout and measurement
+## Rollout and Measurement
 
 The initial build took about ten weeks. I worked with program and change leads to define the product, designed the architecture and security model, and used coding agents to implement and test it. I own deployment, releases, and support.
 
