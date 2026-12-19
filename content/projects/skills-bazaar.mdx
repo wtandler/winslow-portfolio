@@ -18,7 +18,7 @@ That was the problem behind Skills Bazaar. A skill packages the instructions and
 
 I built an internal store where people can publish skills from chat and use them in Microsoft 365 Copilot Cowork or GitHub Copilot. Adding, using, or removing a skill takes one click each. The service keeps track of which version each user chose and checks whether it can still be used.
 
-## Why we stopped trying to share files
+## Product decision
 
 I started with a GitHub catalog because Git already had version history. That was useful to the people maintaining the catalog, but it put Git and packaging work in front of business users. Adding a separate storefront would have left us syncing two systems.
 
@@ -26,19 +26,19 @@ SharePoint was more familiar, but it had a different problem. A withdrawn skill 
 
 I built a package registry behind the store instead. Each published version has a fingerprint that identifies its exact files. Adding a skill pins that version. If the author publishes an update, existing users stay on the version they chose until they update. If an administrator withdraws a skill, the service blocks it on the next request. Opening a SharePoint document referenced by a skill still requires the user's own access. The registry doesn't get access on their behalf.
 
-## What happens when someone publishes a skill
+## Publishing
 
 The author can start in chat. Before anything is sent, the agent shows the files, asks who will own the skill and which Copilot apps it supports, and gets approval for that exact set of files. An edit after approval requires another approval.
 
 Our first pilot required a second person to review every skill. The queue backed up, and a “Reviewed” badge implied more than anyone had time to check. We removed the badge and put automated screening on every version. It looks for things like credentials and unsafe instructions and shows its findings before use. The findings appear on the skill’s page and in chat before use.
 
-## How a skill gets to each Copilot app
+## Delivery
 
 The store leaves the user out of the installation details. In GitHub Copilot, a connector checks the pinned version, opens the package in a temporary folder for the task, and removes it afterward. In Cowork, the service sends the files in chunks that can be verified as they arrive. The service delivers the package; it doesn't run what’s inside. I tested delivery in both actual Copilot apps with files up to a 6 MB PowerPoint deck.
 
 We also wanted enough usage information to see whether a skill was being used without storing what someone asked it to do. The service records limited events, such as the skill, time, and outcome, and rejects prompts, responses, and conversation text. Usage counts are hidden until at least five different people have contributed.
 
-## Rollout and what I’d measure next
+## Rollout and measurement
 
 The initial build took about ten weeks. I worked with program and change leads to define the product, designed the architecture and security model, and used coding agents to implement and test it. I own deployment, releases, and support.
 

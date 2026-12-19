@@ -15,7 +15,7 @@ url: https://nursehonorguardnova.org
 
 Nurse Honor Guard chapters are volunteer organizations run by retired nurses, and most run on paper sign-up sheets, email threads, cash donations, and spreadsheets on a personal laptop. The chapter leaders I talked to tracked dues in one spreadsheet, ceremony availability in a second, and training certifications in a third, and arranged ceremony coverage by email.
 
-## What I Built
+## Features
 
 Lamp & Rose gives each chapter its own space (a subdomain or custom domain) with public pages, a member portal, and admin tools. One platform serves many chapters with strict data isolation.
 
@@ -37,11 +37,11 @@ I integrated Stripe Connect so donations and dues route directly to each chapter
 
 **Member dues:** Members pay through the portal. The system tracks payment history, sends renewal reminders, and flags overdue accounts. Admins see who is current on dues, and the payment record is the ledger, so chapters no longer reconcile a separate spreadsheet at month end.
 
-## Keeping Chapters Separate
+## Tenant Isolation
 
 Every chapter's public site, subdomain, member portal, and payments sit behind the same tenant boundary, along with the platform management layer, and the worst possible failure is a donation reaching the wrong chapter's account. So every request names its chapter explicitly, and a request with no chapter is refused instead of falling back to a default. Routing, permissions, data access, and logging all follow that rule, and it was in the first version.
 
-## How It Came Together
+## Development
 
 This is the first thing I built that people use outside my job. I started with an anchor chapter, one group of chapter leaders whose first requirements list was a photo of notes on a napkin. They tested each release as I shipped it, and I changed the product based on what they found.
 

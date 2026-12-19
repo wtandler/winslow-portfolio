@@ -15,7 +15,7 @@ I used to define every feature and component of Threadbase myself, one at a time
 
 The process is open source as [Tandem](https://github.com/wtandler/tandem).
 
-## Why I built it
+## Background
 
 I started on Threadbase in August 2025 and scrapped four versions over the next year. All four failed because the product got too complex for the models to handle without strict guardrails. Agents added scope nobody asked for and changed rules I'd already decided, and each time I had to rebuild. Planning one feature at a time in the coding agent's plan mode stopped working as the product grew.
 
@@ -41,7 +41,7 @@ No agent approves its own work. A model from a different AI lab reviews every ch
 
 I state a goal in plain words and approve the plan. After that, changes merge one at a time, each only after its checks pass on the exact code being merged. Every night the latest version goes out to a test copy in Azure and about 35 checks run against it. If one fails, nothing is retried until the failure has been read and diagnosed. Every paid run has a cost estimate, a hard spending cap and my approval.
 
-## How review ends
+## Review limits
 
 [![Review has to converge](/images/ai-agent-build-system/3-review-loop.png)](/images/ai-agent-build-system/3-review-loop.png)
 
@@ -51,7 +51,7 @@ AI reviewers keep raising findings for as long as they're asked to review, so I 
 2. Later reviews read only what's new and never repeat a finding.
 3. Review stops after three rounds. If the third round still finds something important, a fresh model proposes a different design and I decide.
 
-## What I decide
+## Owner decisions
 
 [![When the owner gets asked](/images/ai-agent-build-system/4-owner-decisions.png)](/images/ai-agent-build-system/4-owner-decisions.png)
 

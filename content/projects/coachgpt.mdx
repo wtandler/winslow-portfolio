@@ -9,11 +9,11 @@ category: earlier
 url: https://app.gocoachgpt.com
 ---
 
-## Why I Built It
+## Background
 
 CoachGPT was my first substantial build, started in spring 2023, a couple of months after ChatGPT launched. I'm not a trained engineer; building with AI is what made an end-to-end app possible for me in the first place. The use case came from my own training: I had hit a plateau and was leaning on my brother, a part-time CrossFit coach, for daily workouts. He was good for one-off WODs, not long-term programming. When I gave ChatGPT years of my training history, it produced good and sometimes creative sessions. I built CoachGPT to learn how to build software and to test whether an AI system could write a training plan lasting months that still fit my time and equipment.
 
-## What CoachGPT Does
+## Features
 
 CoachGPT builds workouts across CrossFit, running, biking, weightlifting, rowing, or any mix of them, in two modes:
 
@@ -43,6 +43,6 @@ So I built a status-driven pipeline of Supabase Edge Functions with explicit loc
 
 Built with FlutterFlow, shipped as a mobile-first PWA, with Supabase (Postgres, auth, Edge Functions) as the backend. The AI layer splits work across models by role: GPT-4o and GPT-4o-mini for structured output, Claude 3.5 Sonnet for workout variety, o3-mini for planning steps, and Llama 3.2 on Groq for fast formatting. This was the first project where I divided work across models by what each is good at, and the habit stuck in everything I built after it.
 
-## Where It Stands
+## Status
 
 On pause. There are bugs to work through and other projects took priority, but I plan to return to it. Newer models with longer output context and stronger reasoning should improve the programs directly.
