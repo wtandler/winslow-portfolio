@@ -94,9 +94,10 @@ export default function HomePage() {
             className="max-w-2xl mb-4 text-sm"
             style={{ color: "var(--text-tertiary)" }}
           >
-            Products I build and run on my own: a U.S. rates research site, a
-            weekly research briefing on AI and the economy, and a membership
-            platform for Nurse Honor Guard chapters.
+            Products I build and run on my own: a U.S. rates research site and
+            a membership platform for Nurse Honor Guard chapters. Second Order,
+            a research briefing on AI and the economy written by an agent
+            pipeline, ran from June to September 2026.
           </p>
           <ProjectTable projects={independentProjects} />
         </section>
