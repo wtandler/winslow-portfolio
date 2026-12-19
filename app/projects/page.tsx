@@ -29,7 +29,7 @@ export default function ProjectsPage() {
           and program management tooling on Microsoft platforms. The
           independent work is a rates research site, a platform for volunteer
           nurse chapters, and a research briefing written by an agent pipeline
-          that I published from June to September 2026.
+          that I published from June to September 2026 and have paused.
         </p>
         <p className="text-sm" style={{ color: "var(--text-tertiary)" }}>
           On every product here I set the direction, design the system, write

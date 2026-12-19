@@ -97,7 +97,7 @@ export default function HomePage() {
             Products I build and run on my own: a U.S. rates research site and
             a membership platform for Nurse Honor Guard chapters. Second Order,
             a research briefing on AI and the economy written by an agent
-            pipeline, ran from June to September 2026.
+            pipeline, came out from June to September 2026 and is paused.
           </p>
           <ProjectTable projects={independentProjects} />
         </section>
