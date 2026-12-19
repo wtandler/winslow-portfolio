@@ -67,14 +67,20 @@ Two sets of fixes merged on December 17, 2026:
 
 I kept finished answers shared by default. They describe the fund and the firm, so they should read the same for every investor. A negotiated term written without the investor's name would still be shared.
 
+A third set merged on December 19, 2026, measured against the app's fixed test cases:
+
+* Drafts are written for the investor. A gap names the missing information, and anything the reviewer must confirm goes in the review notes. Drafts with nothing addressed to the reviewer went from 13 of 20 to 18 of 19.
+* Each sentence is checked against only the passages it cites, and a qualification a correct sentence leaves out becomes a review note instead of a flag. Correct sentences flagged, asked twice each, went from 4 of 52 to 2 of 52. All 32 planted wrong sentences were still caught.
+* The app sends the same request for every investor, so a stored answer is reused. The investor's name is no longer sent unless an answer written for that investor is being considered, and sources go in a fixed order. The same question asked for another investor gave the same result in 22 of 22 cases, up from 9 of 22.
+
 ## Limits
 
 * It is a prototype with no outside users.
 * Both reviews were run by AI agents. A working investor relations manager has not used it, and the time saved has not been measured.
 * Exported files were checked with code and LibreOffice, not in Word and Excel.
-* Drafts still read as notes to the reviewer and need rewriting for an investor. Some flags fire on correct sentences. New answers vary between runs.
+* A few correct sentences are still flagged. A first draft in a new workspace can differ from run to run, because the models have no setting that makes a reply repeat.
 * There is no single sign-on, each deployment serves one fund, and it has no connection to the questionnaire software teams already use.
 
 ## Building with AI
 
-I built it with Codex and Claude Code, starting in October 2026. I set the product rules and reviewed each screen as the manager would use it. The coding agents wrote the code and its 359 backend and 66 interface tests.
+I built it with Codex and Claude Code, starting in October 2026. I set the product rules and reviewed each screen as the manager would use it. The coding agents wrote the code and its 362 backend and 66 interface tests.
