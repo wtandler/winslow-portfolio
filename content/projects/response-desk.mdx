@@ -1,6 +1,6 @@
 ---
 title: Response Desk
-summary: "A prototype that drafts answers to investor due diligence questionnaires for a private credit fund's investor relations team. It reuses approved wording, checks every quoted sentence against its source word for word, and records which team approved which wording. A 40-question request costs about $0.21 in model calls."
+summary: "A prototype that drafts answers to investor due diligence questionnaires for investor relations teams at private credit funds. It reuses approved wording, checks every quoted sentence against its source word for word, and records which team approved which wording. A 40-question request costs about $0.21 in model calls."
 date: 2026-10
 updated: 2026-12
 platforms: [Investor relations, Due diligence questionnaires, AI drafting, Review workflow]
@@ -13,7 +13,7 @@ priority: 35
 
 ## The Problem
 
-A senior investor relations manager at a private credit fund answers due diligence questionnaires from investors: dozens of questions on strategy, fees, performance, operations, and legal terms, in the investor's own Word or Excel file, on a deadline. Most questions have been answered before in wording Legal and Compliance approved. The manager has to find the right approved answer, update its dated figures, write the few new answers, get each one approved by the right team, and never give one investor a term negotiated with another. A general chat assistant does this badly. Given a few earlier answers it blends them, rewords defined terms, and adds claims with no source.
+Investor relations managers at private credit funds answer due diligence questionnaires from investors: dozens of questions on strategy, fees, performance, operations, and legal terms, in the investor's own Word or Excel file, on a deadline. Most questions have been answered before in wording Legal and Compliance approved. A manager has to find the right approved answer, update its dated figures, write the few new answers, get each one approved by the right team, and never give one investor a term negotiated with another. A general chat assistant does this badly. Given a few earlier answers it blends them, rewords defined terms, and adds claims with no source.
 
 ## The Product Decision
 
@@ -22,7 +22,7 @@ I built the tool to check and update answers first and to draft second. Four dec
 1. **Approved wording is reused word for word.** When a question asks exactly what an approved answer covers, the tool keeps that answer. It changes only dated figures that have a newer checked value, and it shows each change as a marked edit.
 2. **A similar question is not the same question.** Two questions can share most of their words and ask for different things, such as another year or another fund. Those get a new answer. The tool does not stitch one together from sentences in nearby answers.
 3. **Every sentence shows where it came from.** A sentence that states what a public document says must use the document's exact words. Code compares it with the source passage, restores a quote that is off by a word, and flags a paraphrase. A new answer also records the passages it cites and the model's reasoning.
-4. **Review teams stay in Word and email.** I built a routing panel inside the app and removed it, because Legal, Compliance, Product, and Operations were not going to sign in to a new tool. Each team gets a document that holds only its answers, and the tool reads what comes back.
+4. **Review teams stay in Word and email.** I built a routing panel inside the app and removed it, because it required Legal, Compliance, Product, and Operations to sign in to a new tool. Each team gets a document that holds only its answers, and the tool reads what comes back.
 
 The answers are read by a person before anything goes out, so the tool does not have to fill every blank. Where the sources are silent, it leaves a marked gap.
 
@@ -37,7 +37,7 @@ The answers are read by a person before anything goes out, so the tool does not 
 
 ## Testing
 
-I ran two reviews in December 2026, both with invented investors and public documents.
+I ran two reviews in December 2026. Both used invented investors and questionnaires. The fund documents were the public ones that ship with the app.
 
 In the first, an AI agent worked through the app in a browser as a senior investor relations manager would, across three scenarios and 14 planted mistakes, with a scripted stand-in for the model. The review-team rules held: each team saw only its own answers, and no answer became final on wording a team had not seen. The most serious failures:
 
@@ -48,12 +48,12 @@ In the first, an AI agent worked through the app in a browser as a senior invest
 
 The second review ran the same files with the real model, GPT-6 Luna at low reasoning effort. It made 276 calls for about $0.24.
 
-* The check for same or different questions got all 20 wording matches right and judged the 3 look-alike questions different in all three runs.
-* The 2 planted mistakes with nothing on screen were flagged in 20 of 20 runs.
+* Across three runs of the 40-question file, the check for same or different questions got all 20 wording matches right and judged the 3 look-alike questions different every time.
+* Each of the 2 planted mistakes with nothing on screen was flagged in 10 of 10 runs.
+* 16 of the 40 questions needed a new answer. The model drafted 10. For 3 it gave no answer and listed what to obtain. The other 3 failed because the app rejected an honest reply that the sources did not cover the question.
 * None of the 10 drafted answers stated a fact the sources do not hold, and every quote matched word for word.
-* 3 of 16 new answers failed because the app rejected an honest reply that the sources did not cover the question.
-* 7 of 9 answers with missing information stated the gap in a sentence, which could be approved, instead of a marked gap, which cannot.
-* Asked again in a fresh workspace, only 5 of 16 new answers came back word for word the same.
+* 9 of the 10 drafted answers had missing information. 7 of those stated the gap in a sentence, which could be approved, instead of a marked gap, which cannot.
+* Asked again in a fresh workspace, only 5 of the 16 new answers came back word for word the same.
 * A matched question took about 1.4 seconds and a new answer about 10 seconds.
 
 ## Changes After Testing
