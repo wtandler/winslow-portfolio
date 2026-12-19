@@ -253,14 +253,17 @@ export default function AppliedAIPage() {
             labels. Costs cover the sentence check alone, scaled to 40 questions.
           </p>
           <p>
-            The full model comparison cost $12.07. I kept Luna as the default.
-            The prototype’s only connection to Haiku is through OpenRouter,
-            which I reserve for testing.
+            The full model comparison cost $12.07. Claude Haiku 5.5 is now the
+            default for the sentence check, called directly from Anthropic or
+            through Microsoft Foundry. A failed Haiku call goes to GPT-6 Luna.
+            Drafting and the check for same or different questions stay on
+            Luna. The Foundry connection has unit tests but has not been run
+            against a live Foundry account.
           </p>
           <p>
             <strong>Regression tests.</strong> Every pull request replays
-            saved model replies. The baseline passes 56 of 71 cases. If
-            any of those 56 fails, the check fails even when the overall
+            saved model replies. The baseline passes 58 of 71 cases. If
+            any of those 58 fails, the check fails even when the overall
             score improves.
           </p>
           <Link href="/projects/response-desk" className="text-sm">
