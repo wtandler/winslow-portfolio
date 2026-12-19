@@ -59,4 +59,4 @@ How its document reader was chosen and measured: [Threadbase Extraction Lab](/pr
 
 ## Microsoft Ecosystem Fit
 
-The platform runs on Azure Container Apps and PostgreSQL with Entra-based identity and managed identities throughout, with infrastructure as code in Bicep. Document understanding uses Azure AI Content Understanding, so dense corporate slides resolve into findings that still point at the exact source page.
+The platform runs on Azure Container Apps and PostgreSQL with Entra-based identity and managed identities throughout, with infrastructure as code in Bicep. Decks, PDFs and images are read by an AI reader running GPT-6 Luna on its own Azure deployment. Azure AI Content Understanding supplies only its readings of pictures and the table grids on PDF pages, and every finding still points at its exact source page.
