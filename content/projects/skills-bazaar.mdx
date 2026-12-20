@@ -18,7 +18,7 @@ Program and change teams were already building skills: packages of the instructi
 
 ## The Product Decision
 
-I built an internal store where people publish skills from chat and use them in Microsoft 365 Copilot Cowork or GitHub Copilot, with one click each to add, use or remove a skill. Three decisions shaped it:
+I built an internal store where people can publish skills from chat and use them in Microsoft 365 Copilot Cowork or GitHub Copilot. One click adds or removes a skill; each version is pinned, fingerprinted and checked for credentials and unsafe instructions. The service keeps track of which version each user chose and checks whether it can still be used. Three decisions shaped it:
 
 1. **A package registry.** I started with a GitHub catalog because Git already had version history, but it put Git and packaging work in front of business users, and a separate storefront would have meant keeping two systems in sync. SharePoint was more familiar, but a withdrawn skill could still run until the next sync, and the design depended on standing access to SharePoint that security review would not grant. Both approaches made a file easy to find but gave no reliable answer to whether an agent should run it right now. In the registry, each published version has a fingerprint that identifies its exact files.
 2. **Pinned versions and immediate withdrawal.** Adding a skill pins that version. When the author publishes an update, existing users stay on the version they chose until they update. When an administrator withdraws a skill, the service blocks it on the next request.
