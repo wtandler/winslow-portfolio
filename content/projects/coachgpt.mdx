@@ -9,9 +9,9 @@ category: earlier
 url: https://app.gocoachgpt.com
 ---
 
-## Background
+## The Problem
 
-CoachGPT was my first substantial build, started in spring 2023, a couple of months after ChatGPT launched. I'm not a trained engineer; building with AI is what made an end-to-end app possible for me in the first place. The use case came from my own training: I had hit a plateau and was leaning on my brother, a part-time CrossFit coach, for daily workouts. He was good for one-off WODs, not long-term programming. When I gave ChatGPT years of my training history, it produced good and sometimes creative sessions. I built CoachGPT to learn how to build software and to test whether an AI system could write a training plan lasting months that still fit my time and equipment.
+CoachGPT was my first substantial build, started in spring 2023, a couple of months after ChatGPT launched. I'm not a trained engineer; building with AI is what made an end-to-end app possible for me in the first place. The use case came from my own training: I had hit a plateau and was leaning on my brother, a part-time CrossFit coach, for daily workouts. He was good for a single workout of the day (WOD), not for long-term programming. When I gave ChatGPT years of my training history, it produced good and sometimes creative sessions. I built CoachGPT to learn how to build software and to test whether an AI system could write a training plan lasting months that still fit my time and equipment.
 
 ## Features
 
@@ -27,7 +27,7 @@ Around those modes:
 
 **Equipment-aware programming:** users photograph their gym, and the workout uses only the equipment in the photo. Users can save setups for home, hotel, or commercial gyms.
 
-## Three Problems
+## Technical Problems
 
 Three problems took most of the work.
 
@@ -37,7 +37,7 @@ So I built a status-driven pipeline of Supabase Edge Functions with explicit loc
 
 **2. Variety.** Models repeat themselves, so I gave the model a database of 1,000 workouts to sample from and the programming approaches of five well-known coaches to follow. Plans keep a consistent structure while the workouts vary in format and style.
 
-**3. Interface.** There were no vibe-coding tools to generate interfaces and I am not a designer, so the layout came from iteration: lots of experiments and a pile of discarded screens.
+**3. Interface.** There were no vibe-coding tools to generate interfaces and I am not a designer, so the layout came from many experiments and discarded screens.
 
 ## The Stack
 

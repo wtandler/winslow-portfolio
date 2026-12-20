@@ -18,26 +18,26 @@ Change and program leaders across 14 divisions run their portfolios on Azure Dev
 
 ## Observation
 
-Neither problem had a product request attached to it. The assessment burden was distributed across many people, so no single team felt it enough to escalate, and the capacity question was answered with spreadsheets rebuilt for each planning cycle. I knew where the manual work was because both extensions build on [Pathfinder](/projects/pathfinder), the change-management system I built and ran at Microsoft from 2020 to January 2024. Pathfinder's main limit was that every team had to enter data in one shared taxonomy. With the extensions, teams work in Azure DevOps in their own terms, and AI maps their work to the taxonomy that reporting needs.
+Neither problem had a product request attached to it. The assessment burden was distributed across many people, so no single team felt it enough to escalate, and the capacity question was answered with spreadsheets rebuilt for each planning cycle. I knew where the manual work was because both extensions build on [Pathfinder](/projects/pathfinder), the change-management system I built and ran at Microsoft from 2020 to January 2024.
+
+## The Product Decision
+
+Pathfinder's main limit was that every team had to enter data in one shared taxonomy. I built both products as Azure DevOps Boards work-item extensions instead. Teams work in Azure DevOps in their own terms and see the extensions inside the work items they already open every day, and AI maps their work to the taxonomy that reporting needs.
+
+## What It Does
+
+**Change assessment extension.** Azure AI Foundry drafts each work item's change classification against the live governed taxonomy, a person reviews and approves it, and the plan saves atomically to Dataverse with source links and drift detection.
+
+**Resource and capacity extension.** A Resources roster tab on Program work items and a project-level Capacity hub, both on one shared Dataverse model. Leaders get person, program, and portfolio views of 12-month allocation, with over-allocation and peak staffing needs flagged, so they plan from the same current data instead of a spreadsheet rebuilt each cycle.
+
+## Results
+
+Both extensions are in production across the 14 divisions. A change assessment now takes under a minute to create, which saves roughly 150-200 hours of monthly data entry across the organization.
 
 ## Role
 
-I found the business problems with change and program leaders, proposed both products, designed the workflows, directed implementation, launched the extensions, and continue to own compliance, support, maintenance, and product changes.
-
-## Deliverables
-
-**Change assessment extension.** Azure AI Foundry drafts each work item's change classification against the live governed taxonomy, a person reviews and approves it, and the plan saves atomically to Dataverse with source links and drift detection. Creation time dropped to under a minute per assessment, saving roughly 150-200 hours of monthly data entry across the 14 divisions. Built in about a week in June 2026 and live in July.
-
-**Resource and capacity extension.** A Resources roster tab on Program work items and a project-level Capacity hub, both on one shared Dataverse model. Leaders get person, program, and portfolio views of 12-month allocation, with over-allocation and peak staffing needs flagged, so leaders plan from the same current data instead of a spreadsheet rebuilt each cycle. Built in about a week in July 2026, with all surfaces live in early August.
+I found the business problems with change and program leaders, proposed both products, designed the workflows and review steps, and made the release decisions. Coding agents wrote the code, and each extension took about a week from proposal to working product: the assessment extension went live in July 2026 and the capacity extension in early August. I own support, compliance, maintenance and the roadmap, and approve every change before release.
 
 ## Microsoft Ecosystem Fit
 
-Both products are Boards work-item extensions, so they use the organization's existing sign-in, permissions, and governance, and users see them inside the work items they already open every day.
-
-## AI-Native Delivery
-
-Each extension took about a week from proposal to working product. I spent that week on the workflow design, the review steps, and the release decision, and coding agents wrote the code.
-
-## Ongoing Ownership
-
-Both extensions are in production across the 14 divisions. I own support, compliance, maintenance, and the product roadmap, and changes go through review and my approval before release.
+Both products are Boards work-item extensions, so they use the organization's existing sign-in, permissions, and governance.
