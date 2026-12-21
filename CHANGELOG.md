@@ -3,6 +3,17 @@
 All notable changes to winslowtandler.com are documented in this file.
 Versions follow the MAJOR.MINOR.PATCH.MICRO format.
 
+## [0.3.9.13] - 2026-12-20
+
+### Changed
+- Every case study now follows one section order: The Problem, The Product Decision, What It Does, Results or Current Status, Role, and a platform section. AI-Native Delivery, Ongoing Ownership and Building with AI are folded into Role, and CLAUDE.md describes the new order.
+- Threadbase: the section on organizing around AI is replaced by two sentences on direction; Current Build and Planned are merged into Current Status.
+- Response Desk, Threadbase Extraction Lab, Short Rates Desk and the Agent Build System article no longer describe dated test runs, fixes or incidents.
+- Skills Bazaar is marked live with a small team, with the broader January rollout to about 2,000 people across 14 organizations.
+- Event Swag Agent is marked archived; it was shelved when the operations team was reorganized.
+- Pathfinder drops the "third of Microsoft" claim and states that it was the only centralized change-management, training and reporting platform in CSS.
+- The Projects page introduction now lists Response Desk and the Agent Build System.
+
 ## [0.3.9.12] - 2026-12-11
 
 ### Added

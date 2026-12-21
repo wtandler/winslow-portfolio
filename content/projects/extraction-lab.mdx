@@ -29,24 +29,22 @@ The lab scores a reading against the key in two ways:
 1. **Completeness.** A key value counts as found when all its words are in one fact that names the key's item or a section above it. The model comparison below uses this count.
 2. **Strict whole facts.** A fact earns credit only when its slide, its full chain of parent items, its field, its period and its value all match one fact in the key, one to one, with duplicates excluded. Threadbase's own measurement uses this score.
 
-The checks on each slide need no key and decide which facts a person sees. The first version judged the table cell a fact cited and failed correct facts that cited the wrong cell. Since October 10, 2026 they check only that a fact's words are on the slide, which passes a value attached to the wrong item, so the key scores judge placement.
+The checks on each slide need no key and decide which facts a person sees. They confirm that a fact's words are on the slide, and the key scores judge whether the fact is attached to the right item.
 
 ## Answer Keys
 
-The answer key is built from my review decisions. The lab's reader drafts the facts, and in the lab's Review tab I settle each one: accept it, take a second model's value, edit it, or reject it. An edit or a reject needs a reason. Each decision is saved with who made it, when, and what was on screen. A script turns the decisions into the key, lists rejected facts in their own file, and reports any fact with no decision instead of guessing.
+The answer key is built from my review decisions. The lab's reader drafts the facts, and I settle each one in the lab's Review tab: accept it, take a second model's value, edit it, or reject it, with a reason for every edit or rejection. A script turns the decisions into the key and reports any fact with no decision instead of guessing.
 
-The delivery key covers five decks and holds 817 facts. I accepted 814, edited 2, and took the second model's value for 1, and I rejected 1 more. I settled 92 of them one at a time, covering every fact the checks questioned and a random sample of the rest, and confirmed the other 725 a slide at a time. Three later rulings changed the key, and each change is one line in a corrections file with the fact before and after.
+The delivery key covers five decks and holds 817 facts. I accepted 814, edited 2, and took the second model's value for 1, and I rejected 1 more. I settled 92 of them one at a time, covering every fact the checks questioned and a random sample of the rest, and confirmed the other 725 a slide at a time.
 
 ## Model Comparison
 
-Every model read the same 20-slide sanitized real deck with the same prompt, inputs and output limit, and was scored against the same key: 737 values in scope. A second deck with no key was compared run to run.
+Every model read the same 20-slide sanitized real deck with the same prompt, inputs and output limit, and was scored against the same key of 737 values.
 
 * **GPT-6 Luna, high thinking:** 737 of 737 on two separate runs, at $0.20 and $0.17 a deck.
 * **GPT-6.1 Sol, high thinking:** 736 of 737, at $2.76 a deck.
 
-I chose GPT-6 Luna at high thinking for about a fourteenth of Sol's cost. On the second deck it held 98.2% of Sol's information, about as close as two Sol runs are to each other. Sol placed dates in their own field more often, 91% against 82 to 85%. At medium thinking Luna was complete on the first deck and dropped one slide's status colours on the second, so the reader runs at high.
-
-On an earlier prompt, other models found a smaller share of the key's values: GLM-5.3 Flash 98.5% on its first run, then 91% and 86% on repeats; DeepSeek V4.1 Flash 91%; Mistral Large 3 89%; GPT-5.4 nano 85% and mini 82%; MiniMax M3 59%; and GPT-6.1 Sol at medium or low thinking 92 to 93%.
+I chose GPT-6 Luna at high thinking for about a fourteenth of Sol's cost. On a second deck with no key, Luna held 98.2% of Sol's information, about as close as two Sol runs are to each other, though Sol placed dates in their own field more often, 91% against 82 to 85%. At medium thinking Luna dropped one slide's status colours on the second deck, so the reader runs at high. Six other models, tested on an earlier prompt, found between 59% and 98.5% of the key's values, and the best of them, GLM-5.3 Flash, fell to 91% and 86% on repeat runs.
 
 ## Methods Tested
 
@@ -56,27 +54,20 @@ A step stayed in the reading pipeline only when the score showed it helped:
 2. **Part-by-part check, dropped.** A model that judged every part of each fact flagged 443 of 722 facts. Acting on its flags cut the key facts found from 734 to 705 and sent 209 facts to a person.
 3. **Reading as an agent, dropped.** With tools to zoom in and redraft, the model found 742 key facts against 740 for a single reading, at $3.32 a deck against $2.10.
 
-## Changes in Threadbase
+## Use in Threadbase
 
-1. **Office decks moved to the AI reader on October 23, 2026.** On the delivery key the AI reader handled 81.6% of facts with 85.1% right at one seed, and 78.8% with 82.0% at a second, against 52.5% and 40.7% for the coded reader. Pairs that strict matching left unmatched were judged by two other models. PDFs and images now use the same reader.
+1. **Office decks moved to the AI reader in October 2026.** On the delivery key, across two runs, the AI reader handled 78.8% to 81.6% of facts with 82.0% to 85.1% right, against 52.5% and 40.7% for the coded reader. PDFs and images now use the same reader.
 2. **The reader is built by the lab's method.** It runs the lab's steps: two readings of each page, the words check, the ask-back and the second looks. A test confirms that on a test deck it sends exactly the requests the lab sends. The old coded reader was deleted.
 3. **The reader's model is pinned.** It runs on GPT-6 Luna at high reasoning on its own deployment, which never upgrades itself. A new model is a new reader, measured before release.
 
-## Response Desk
-
-I used the same method for the tests in [Response Desk](/projects/response-desk), my due diligence questionnaire prototype.
-
-* **Fixed cases with recorded replies.** Each case states what a right answer is. Recorded replies replay for free on every pull request, and the build fails when a score drops below its saved baseline.
-* **A model for each job, from measured results.** A tie goes to the cheaper model. The comparison of December 17, 2026 kept drafting on GPT-6 Luna: it and GPT-6.2 Sol each got 17 of 20 drafts right, and Luna cost $0.11 per 40-question request against $2.06. It moved the sentence check to Claude Haiku 5.5, which caught 30 of 30 planted wrong sentences where Luna caught 28, at $0.14 against $0.10.
-* **A grader sheet for the model judges.** Two of the app's checks are a model's judgement, so a sheet lists every judged item with each model's verdict and a column for my label, and a script reports each model's agreement with my labels.
+[Response Desk](/projects/response-desk), my due diligence questionnaire prototype, is tested the same way: fixed cases with recorded replies replay on every pull request, the build fails when a score drops below its saved baseline, and each job goes to the model with the best measured result, the cheaper one on a tie.
 
 ## Limits
 
 * The delivery key was drafted by the reader it measures, so a reader error I did not catch counts as correct, and the AI reader's delivery figures are an upper bound. Threadbase's acceptance figures come from keys the reader did not draft: generated test decks, whose keys are exact by construction, and my own samples.
 * The two real decks were also used to tune the prompt, so their results are not a measure on unseen documents.
-* In the October 23 measurement neither reader reached the 95% and 98% bars.
-* I have not marked Response Desk's grader sheet yet. Its current labels were written by the AI that built the tests, so its agreement figures compare models with an AI's labels until I mark at least 30 items per check.
+* In the October measurement neither reader reached the 95% and 98% bars.
 
 ## Role
 
-I defined what a fact is, set the scoring rules and the bars, made every answer key decision, and chose the models. Coding agents built the lab to those rules in 74 commits between October 8 and October 25, 2026.
+I defined what a fact is, set the scoring rules and the bars, made every answer key decision, and chose the models. Coding agents built the lab to those rules over about three weeks in October 2026.

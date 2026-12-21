@@ -15,36 +15,21 @@ url: https://nursehonorguardnova.org
 
 Nurse Honor Guard chapters are volunteer organizations run by retired nurses, and most run on paper sign-up sheets, email threads, cash donations, and spreadsheets on a personal laptop. The chapter leaders I talked to tracked dues in one spreadsheet, ceremony availability in a second, and training certifications in a third, and arranged ceremony coverage by email.
 
-## Features
+## The Product Decision
 
-Lamp & Rose gives each chapter its own space (a subdomain or custom domain) with public pages, a member portal, and admin tools. One platform serves many chapters with strict data isolation.
+Lamp & Rose gives each chapter its own space, on a subdomain or custom domain, with public pages, a member portal, and admin tools, all on one platform. I started with one anchor chapter and moved the architecture from single-tenant to multi-tenant once it was clear the anchor chapter's problems were not unique: every chapter kept the same spreadsheets, email chains, and manual payment records. Two decisions followed:
 
-The admin console consolidates everything chapter leaders were juggling separately:
+1. **Every request names its chapter.** Every chapter's public site, subdomain, member portal, and payments sit behind the same tenant boundary, along with the platform management layer, and the worst possible failure is a donation reaching the wrong chapter's account. Every request names its chapter explicitly, and a request with no chapter is refused instead of falling back to a default. Routing, permissions, data access, and logging all follow that rule, and it was in the first version.
+2. **Payments go straight to each chapter.** I integrated Stripe Connect so donations and dues route directly to each chapter's account, and the platform takes no cut.
 
-**Member management:** Full roster with contact info, dues status, training certifications, and ceremony availability. Filter by who's trained, who's current on dues, who's available on a given date.
+## What It Does
 
-**Ceremony coordination:** Schedule ceremonies, request volunteers, track RSVPs, record attendance. Members see upcoming ceremonies in their portal and can indicate availability directly. Admins see the volunteer list for each ceremony in one place.
+- **Members.** A full roster with contact information, dues status, training certifications, and ceremony availability, which leaders can filter by who is trained, who is current on dues, and who is available on a given date.
+- **Ceremonies.** Leaders schedule ceremonies, request volunteers, track RSVPs, and record attendance. Members see upcoming ceremonies in their portal and mark their availability there.
+- **Training.** The platform tracks who has completed which training and when certifications expire, flags overdue credentials, and exports a compliance report.
+- **Communications.** Announcements, event reminders, and dues notices use templates that fill in member names and details.
+- **Donations and dues.** Visitors donate on the chapter's public site through embedded checkout instead of a third-party page, and the payment is tied to the chapter when it is made. Members pay dues through the portal, which tracks payment history, sends renewal reminders, and flags overdue accounts. The payment record is the ledger, so chapters no longer reconcile a separate spreadsheet at month end.
 
-**Training & credentials:** Track who's completed what training and when certifications expire. Overdue credentials get flagged automatically, and leaders can export a compliance report.
+## Role
 
-**Communications:** Announcements, event reminders, dues notices. Templates fill in member names and details automatically.
-
-## Payments
-
-I integrated Stripe Connect so donations and dues route directly to each chapter's account. The platform takes no cut.
-
-**Public donations:** Visitors donate from the public site with embedded checkout instead of being bounced to a third-party page. Attribution ties to the chapter at the moment of payment.
-
-**Member dues:** Members pay through the portal. The system tracks payment history, sends renewal reminders, and flags overdue accounts. Admins see who is current on dues, and the payment record is the ledger, so chapters no longer reconcile a separate spreadsheet at month end.
-
-## Tenant Isolation
-
-Every chapter's public site, subdomain, member portal, and payments sit behind the same tenant boundary, along with the platform management layer, and the worst possible failure is a donation reaching the wrong chapter's account. So every request names its chapter explicitly, and a request with no chapter is refused instead of falling back to a default. Routing, permissions, data access, and logging all follow that rule, and it was in the first version.
-
-## Development
-
-This is the first thing I built that people use outside my job. I started with an anchor chapter, one group of chapter leaders whose first requirements list was a photo of notes on a napkin. They tested each release as I shipped it, and I changed the product based on what they found.
-
-It was also the first project where what I needed most from AI was domain knowledge rather than code. I'm not involved with Nurse Honor Guard chapters, so I used it to research how they operate: their ceremonies, training requirements, membership structures, the vocabulary they use. That research shaped the domain model and helped me ask the chapter leaders better questions when I validated against the real thing.
-
-The architecture moved from single-tenant to multi-tenant once it was clear the anchor chapter's pain points weren't unique: every chapter juggles the same spreadsheets, email chains, and manual payment tracking. Any chapter can now get its own site, with its data kept separate from other chapters.
+This is the first thing I built that people use outside my job, and it is live in production with one chapter, in Northern Virginia. The anchor chapter's leaders gave me their first requirements as a photo of notes on a napkin and tested each release as I shipped it, and I changed the product based on what they found. I am not involved with Nurse Honor Guard chapters, so I used AI mainly for domain research: how chapters run ceremonies, their training requirements, membership structures and vocabulary. That research shaped the domain model and helped me ask the chapter leaders better questions.

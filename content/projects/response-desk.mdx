@@ -1,6 +1,6 @@
 ---
 title: Response Desk
-summary: "A prototype that drafts answers to investor due diligence questionnaires for investor relations teams. I built it as a pilot for a private credit fund. The workflow it follows is common to investor relations teams in general. It reuses approved wording, checks every quoted sentence against its source word for word, and records which team approved which wording. A 40-question request costs about $0.24 in model calls."
+summary: "A prototype that drafts answers to investor due diligence questionnaires for investor relations teams at private credit funds. It reuses approved wording, checks every quoted sentence against its source word for word, and records which team approved which wording. A 40-question request costs less than $0.30 in model calls."
 date: 2026-10
 updated: 2026-12
 platforms: [Investor relations, Due diligence questionnaires, AI drafting, Review workflow]
@@ -24,9 +24,9 @@ I built the tool to check and update answers first and to draft second. Four dec
 3. **Every sentence shows where it came from.** A sentence that states what a public document says must use the document's exact words. Code compares it with the source passage, restores a quote that is off by a word, and flags a paraphrase. A new answer also records the passages it cites and the model's reasoning.
 4. **Review teams stay in Word and email.** I built a routing panel inside the app and removed it, because it required Legal, Compliance, Product, and Operations to sign in to a new tool. Each team gets a document that holds only its answers, and the tool reads what comes back.
 
-The answers are read by a person before anything goes out, so the tool does not have to fill every blank. Where the sources are silent, it leaves a marked gap.
+The answers are read by a person before anything goes out, so the tool does not have to fill every blank. Where the sources are silent, it leaves a marked gap. Finished answers are shared by default, because they describe the fund and the firm and should read the same for every investor. An answer that names its investor, or that is one investor's edit of a standard answer, stays with that investor.
 
-## Features
+## What It Does
 
 * **Import.** It reads the investor's Word or Excel questionnaire and lists any row it could not read as a question.
 * **Sort.** Each question starts as approved language, a possible match that nobody has checked yet, approved language with updated figures, or a first pass.
@@ -37,50 +37,22 @@ The answers are read by a person before anything goes out, so the tool does not 
 
 ## Testing
 
-I ran two reviews in December 2026. Both used invented investors and questionnaires. The fund documents were the public ones that ship with the app.
+I tested the prototype in December 2026 with invented investors and questionnaires and the public fund documents that ship with the app. An AI agent worked through the app in a browser as a senior investor relations manager would, first with a scripted stand-in for the model and then with the real model, GPT-6 Luna at low reasoning effort.
 
-In the first, an AI agent worked through the app in a browser as a senior investor relations manager would, across three scenarios and 14 planted mistakes, with a scripted stand-in for the model. The review-team rules held: each team saw only its own answers, and no answer became final on wording a team had not seen. The most serious failures:
-
-1. A term negotiated with one investor was saved to the shared library and reached a second investor's exported file with no review team involved.
-2. A 40-question file in a common layout imported 31 questions and reported success.
-3. A question about one year's returns was offered an answer covering other years as ready to confirm, because matching used shared words only.
-4. The app pointed at 5 of the 14 planted mistakes. Another 7 were visible only as marked changes, and 2 had nothing on screen.
-
-The second review ran the same files with the real model, GPT-6 Luna at low reasoning effort. It made 276 calls for about $0.24.
-
-* Across three runs of the 40-question file, the check for same or different questions got all 20 wording matches right and judged the 3 look-alike questions different every time.
-* Each of the 2 planted mistakes with nothing on screen was flagged in 10 of 10 runs.
-* 16 of the 40 questions needed a new answer. The model drafted 10. For 3 it gave no answer and listed what to obtain. The other 3 failed because the app rejected an honest reply that the sources did not cover the question.
-* None of the 10 drafted answers stated a fact the sources do not hold, and every quote matched word for word.
-* 9 of the 10 drafted answers had missing information. 7 of those stated the gap in a sentence, which could be approved, instead of a marked gap, which cannot.
-* Asked again in a fresh workspace, only 5 of the 16 new answers came back word for word the same.
-* A matched question took about 1.4 seconds and a new answer about 10 seconds.
-
-## Changes After Testing
-
-Two sets of fixes merged on December 17, 2026:
-
-* An answer that names its investor, or that is one investor's edit of a standard answer, stays with that investor. The standard answer is unchanged for everyone else.
-* A wording match is labeled as a possible match and cannot be confirmed until the model or the manager decides it is the same question.
-* The 40-question file imports all 40.
-* A reply made only of gaps is accepted, and missing information is always a marked gap. In two reruns, gaps left in plain sentences went from 7 to 0 and failed drafts from 3 to 1.
-
-I kept finished answers shared by default. They describe the fund and the firm, so they should read the same for every investor. A negotiated term written without the investor's name would still be shared.
-
-A third set merged on December 19, 2026, measured against the app's fixed test cases:
-
-* Drafts are written for the investor. A gap names the missing information, and anything the reviewer must confirm goes in the review notes. Drafts with nothing addressed to the reviewer went from 13 of 20 to 18 of 19.
-* Each sentence is checked against only the passages it cites, and a qualification a correct sentence leaves out becomes a review note instead of a flag. Correct sentences flagged, asked twice each, went from 4 of 52 to 2 of 52. All 32 planted wrong sentences were still caught.
-* The app sends the same request for every investor, so a stored answer is reused. The investor's name is no longer sent unless an answer written for that investor is being considered, and sources go in a fixed order. The same question asked for another investor gave the same result in 22 of 22 cases, up from 9 of 22.
+1. **The review rules held.** Each team saw only its own answers, and no answer became final on wording a team had not seen.
+2. **The drafts stayed within their sources.** None of the drafted answers stated a fact the sources do not hold, and every quote matched its source word for word.
+3. **Three serious failures were found and fixed.** A term negotiated with one investor reached a second investor's exported file, a 40-question file imported 31 questions and reported success, and a question about one year's returns was offered an answer covering other years as ready to confirm.
+4. **Speed.** A matched question took about 1.4 seconds and a new answer about 10 seconds.
 
 ## Limits
 
 * It is a prototype with no outside users.
 * Both reviews were run by AI agents. A working investor relations manager has not used it, and the time saved has not been measured.
+* A negotiated term written without the investor's name would still be shared with other investors.
 * Exported files were checked with code and LibreOffice, not in Word and Excel.
-* A few correct sentences are still flagged. A first draft in a new workspace can differ from run to run, because the models have no setting that makes a reply repeat.
+* A first draft in a new workspace can differ from run to run, because the models have no setting that makes a reply repeat.
 * There is no single sign-on, each deployment serves one fund, and it has no connection to the questionnaire software teams already use.
 
-## Building with AI
+## Role
 
-I built it with Codex and Claude Code, starting in October 2026. I set the product rules and reviewed each screen as the manager would use it. The coding agents wrote the code and its 362 backend and 66 interface tests.
+I set the product rules and reviewed each screen as an investor relations manager would use it. Codex and Claude Code wrote the code and its 362 backend and 66 interface tests, starting in October 2026. The tests follow the method I built in the [Threadbase Extraction Lab](/projects/extraction-lab).

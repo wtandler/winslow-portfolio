@@ -27,7 +27,7 @@ I set four rules for it:
 3. The desk's view is stated against what is priced, in the contracts concerned and in basis points.
 4. Length follows the day, usually 300 to 600 words. A view that has not changed is not restated.
 
-## Features
+## What It Does
 
 [![The Today page with the close brief of December 16, 2026](/images/short-rates-desk/today.png)](/images/short-rates-desk/today.png)
 
@@ -46,7 +46,7 @@ Claude Opus writes each brief from a dated packet of evidence. A GPT model from 
 2. Tied every number to its source fields with a calculation, which code then recomputes.
 3. Confirmed every clock time is in Eastern time and matches the source's timestamp.
 
-If the check fails, the writer corrects the flagged sentences and the whole brief is checked again, up to two times. If it still fails, the brief is held. The database will not publish text without a passing check of that exact text.
+If the check fails, the writer corrects the flagged sentences and the whole brief is checked again, up to two times. If it still fails, the brief is held. The database will not publish text without a passing check of that exact text. Earlier versions sent each note through five steps, a writer, an argument reviewer, a fact checker, a reader, and a reviser; in November 2026 I cut the scheduled notes to one writer and one fact check with limited corrections.
 
 Smaller jobs use cheaper models. Claude Haiku summarizes commentary. Small models tag which event a piece of commentary belongs to through a fallback chain: if one model fails, the next is tried, and the log records which one answered.
 
@@ -55,21 +55,15 @@ Smaller jobs use cheaper models. Claude Haiku summarizes commentary. Small model
 * **Replay.** Every request to a model and every reply is stored with a fingerprint and linked to the step before it. A rerun reuses the saved replies and makes no new paid call. Each published brief carries the fingerprints of its evidence packet, its text, and its fact check.
 * **Cost per note.** Before each call the system reserves the call's full possible cost against that note's budget, including earlier attempts. The target is about $5 per finished note, and a note that would pass $20 is held.
 * **Evals on every change.** Eleven test cases run on every pull request, and a failure blocks the merge. One case holds five market-mechanics errors that reached published notes and confirms a gate now holds a note that contains them. Others cover instructions hidden in pasted research and copying more than 30 consecutive words from a source.
-* **Prompt changes are compared.** Before I shortened the writer's brief on October 31, 2026, old and new drafts were written from the last six notes' exact inputs. Blind comparison preferred the new draft in four of six.
 
-## Incidents
+## Operations
 
-The changelog has 108 dated entries since May 2026. Each fix records what failed, since when, the cause, and the change. Two examples:
-
-* **July 7 to 9, 2026.** Every scheduled note failed. The writer's reasoning used the whole reply budget and left no text. A watchdog opened an issue for each missed slot. I raised the budget, lowered the reasoning setting, and replayed the July 9 morning slot to confirm a note published.
-* **November 27, 2026.** Both notes were drafted, both fact checks stopped at the 600-second limit, and neither note published. I lowered the checker's reasoning setting and tested it on a saved note and three copies with a planted error each: a reversed rate move, a reversed reading of the Fed minutes, and a wrong release date. It passed the original and rejected all three in 183 to 228 seconds each.
-
-After each brief publishes, a scheduled agent reads it on the live site the way the desk would and files a dated review. A ledger counts recurring problems, and a problem seen three or more times is a candidate for a change. This review does not gate publication.
+The changelog has 108 dated entries since May 2026, and each fix records what failed, since when, the cause, and the change. A watchdog opens an issue for every missed publishing slot. After each brief publishes, a scheduled agent reads it on the live site the way the desk would and files a dated review. A ledger counts recurring problems, and a problem seen three or more times is a candidate for a change; this review does not gate publication.
 
 ## The Architecture
 
-A Python worker collects sources, groups duplicates, writes and checks the briefs, and saves them to Postgres (Neon). The Next.js site on Vercel only reads from Postgres, which keeps pages fast. Modal runs the scheduled jobs: one dispatcher wakes every minute, reads a schedule, and starts each job. GitHub Actions runs the tests and evals on every pull request and keeps manual fallbacks for the scheduled jobs. Alerts go out by email through Resend. There's an admin research-intake console behind HTTP Basic Auth for pasting, uploading, and overriding failed notes.
+A Python worker collects sources, groups duplicates, writes and checks the briefs, and saves them to Postgres (Neon). The Next.js site on Vercel only reads from Postgres, which keeps pages fast. Modal runs the scheduled jobs: one dispatcher wakes every minute, reads a schedule, and starts each job. GitHub Actions runs the tests and evals on every pull request and keeps manual fallbacks for the scheduled jobs. Alerts go out by email through Resend. An admin research-intake console behind HTTP Basic Auth handles pasting, uploading, and overriding failed notes.
 
-## Building with AI
+## Role
 
-I built the first version in a weekend with Claude Code, using the workflow I developed on Threadbase, and have since used Claude Code and Codex for changes. In late October 2026 each note went through a writer, an argument reviewer, a fact checker, a reader, and a reviser. On November 24 I cut the scheduled notes to one writer and one fact check with limited corrections.
+I built the first version in a weekend with Claude Code, using the workflow I developed on Threadbase, and have since made changes with Claude Code and Codex. I set the publishing rules, the checks and the cost limits, and I run the site, which has about 100 unique visitors a month. I run it mainly as a learning project in AI research pipelines.
