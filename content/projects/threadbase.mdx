@@ -35,8 +35,8 @@ Threadbase acts by itself whenever a person can see the act and undo it, and ask
 Threadbase also does work no person could do. It keeps one current record of every program, built from all of their documents. Before anyone asks, its Insights analysis goes through each program that changed, follows the connections from it to other programs, people, teams, suppliers and dates, and reports where dates, capacity or dependencies conflict. It finds contradictions inside one project or across documents, such as a status, date, amount, owner or plan that another report does not support, and cites both sides.
 
 - **Reading on arrival.** A new document is read when it arrives, and the AI accepts its settled facts into the record without waiting for a person; in the [extraction lab](/projects/extraction-lab), reading a 20-slide deck cost about $0.20. Chat answers a new question about any program from the documents, with a target of a full answer within 12 seconds.
-- **Standing objectives.** The organization tells Threadbase what to watch in its own words, as standing objectives in the admin settings. An objective names no risk type or threshold. An agent keeps each objective current, waking on new documents and on its own schedule, and records every finding with the evidence for and against it and its open questions.
-- **Reading the source pages.** The AI reads the page image and every text block, table cell, chart value and diagram node the file holds. Code then confirms that each fact's words are on the page, and a model answers the fact's question again with the value hidden.
+- **Standing objectives.** The organization tells Threadbase what to watch in its own words, as standing objectives in the admin settings. An objective names no risk type or threshold. An agent rechecks each objective when the records change or on a date it sets, and saves its findings with the evidence for and against them and the questions still open.
+- **Reading the source pages.** The AI reads the page image and every text block, table cell, chart value and diagram node the file holds. Code then checks that each fact's words are on the page, and a model answers the fact's question again with the value hidden. A fact that fails either check goes to a person.
 
 ## Current Status
 
@@ -58,10 +58,9 @@ I am now building executive briefings and analysis across portfolios, so that a 
 
 ## Trust Controls
 
-Four controls make every finding checkable:
+Three controls make every finding checkable:
 
 - A finding publishes only after passing explicit gates, with a confidence band derived from its evidence.
-- Identical documents always produce identical findings, so any run can be repeated and compared.
 - Reporting periods, snapshots, and baselines are stored as records, so comparing the same two snapshots always returns the same list of changes.
 - Every mutation to the portfolio state is audited, and relationship history is append-only.
 
@@ -71,4 +70,4 @@ Threadbase is an independent build, designed for the enterprise change portfolio
 
 ## Microsoft Ecosystem Fit
 
-The platform runs on Azure Container Apps and PostgreSQL with Entra-based identity and managed identities throughout, with infrastructure as code in Bicep. Decks, PDFs and images are read by an AI reader running GPT-6 Luna on its own Azure deployment. Azure AI Content Understanding supplies only its readings of pictures and the table grids on PDF pages, and every finding still points at its exact source page.
+The platform runs on Azure Container Apps and PostgreSQL with Entra-based identity and managed identities throughout, with infrastructure as code in Bicep. Decks, PDFs and images are read by an AI reader running GPT-6 Luna on its own Azure deployment. Azure AI Content Understanding supplies its readings of pictures, the table grids on PDF pages and the words on scanned pages, and every finding still points at its exact source page.
