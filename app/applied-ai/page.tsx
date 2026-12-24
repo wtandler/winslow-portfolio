@@ -66,7 +66,7 @@ export default function AppliedAIPage() {
         <div className="prose">
           <p>
             I run <a href="https://shortratesdesk.com/">Short Rates Desk</a>, a
-            public research site for U.S. rates traders. Claude Opus 5.5 writes
+            public research site for U.S. rates traders. Claude Opus 5.6 writes
             the morning and closing briefs. GPT-6.1 Sol checks the facts against
             the market data and documents available at the cutoff.
           </p>
@@ -88,15 +88,13 @@ export default function AppliedAIPage() {
           />
           <p>
             I require a fresh check of the entire brief after each edit. The
-            database blocks publication unless the exact text passed. I save
-            the inputs and model replies so I can replay a decision without
-            paying for another call.
+            database blocks publication unless the exact text passed.
           </p>
           <p>
-            <strong>Cost.</strong> I target about $5 per finished brief. Before
-            each call, the system reserves its estimated cost, including the
-            full output allowance. It counts earlier attempts and blocks a call
-            that would take the brief over the $20 emergency limit.
+            <strong>Cost.</strong> A brief costs about $2 in model fees. Before
+            each call, the system reserves the most that call can cost,
+            including the full output allowance. It blocks a call that would
+            take the run over its $20 limit.
           </p>
           <p>
             <strong>Data error.</strong> A separate review of published briefs
