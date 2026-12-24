@@ -355,6 +355,15 @@ pre code {
   margin-bottom: var(--space-lg);
 }
 
+/* Tailwind's base reset removes list markers, so restore them for prose. */
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
 .prose li {
   margin-bottom: var(--space-sm);
 }
@@ -369,6 +378,13 @@ pre code {
   width: 100%;
   height: auto;
   border: 1px solid var(--border-subtle);
+}
+
+/* A picture with separate phone and desktop files sits outside a paragraph,
+   so it needs its own space before the caption or text that follows. */
+.prose picture {
+  display: block;
+  margin-bottom: var(--space-md);
 }
 
 .prose blockquote {

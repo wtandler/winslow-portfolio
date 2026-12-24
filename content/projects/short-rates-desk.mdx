@@ -1,6 +1,6 @@
 ---
 title: Short Rates Desk
-summary: An independent AI research project for U.S. rates that publishes a morning and a close brief for short-rates traders from public market data, prediction markets, and Street commentary. A model from a different AI lab must pass each brief's facts before it publishes.
+summary: On a bank trading desk I wrote a market note by hand that went out to about 3,000 people each day. Short Rates Desk does that reading and writing now. It publishes a morning and a closing note on U.S. short-term interest rates, and a model from a second AI lab checks every number before a note is published.
 date: 2026-05
 updated: 2026-12
 platforms: [Independent research, AI synthesis, U.S. rates, Cross-model review]
@@ -12,58 +12,38 @@ priority: 40
 url: https://shortratesdesk.com
 ---
 
+<picture><source media="(max-width: 640px)" srcSet="/images/short-rates-desk/note-2026-12-23-phone.png" width="684" height="2033" /><img src="/images/short-rates-desk/note-2026-12-23.png" width="1696" height="1550" alt="The closing note of December 23, 2026 on Short Rates Desk. The headline reads: Futures have the Fed doing a year of hikes by April, and today's core PCE doesn't justify it. The opening paragraph says June 2027 SOFR futures trade at 4.79% and the desk values them at about 4.52%. Below it is a scatter chart of daily changes in June 2027 SOFR against daily changes in Nasdaq futures since October 26." /></picture>
+
+*The [closing note of December 23, 2026](https://www.shortratesdesk.com/notes/2026-12-23): headline, opening view and chart. Six paragraphs between the view and the chart are left out.*
+
 ## The Problem
 
-A rates portfolio manager (PM) forms a view on Fed policy and rates each morning from sell-side research from a dozen banks, economist Substacks, Fed releases, NBER and SSRN papers, prediction-market odds, and the data releases. All of it is public but spread across dozens of sources. Large funds pay research teams to read it, and the reading still takes hours every morning.
-
-## The Product Decision
-
-The product is a brief published twice each trading day, at about 7:00 AM and 4:15 PM ET, written the way a senior short-rates trader writes for other traders. The first version was a dashboard of panels that compared markets, dealers, the Street, and my own model. The home page is now the brief itself.
-
-I set four rules for it:
-
-1. Fed decisions, minutes, and speeches lead on the day they come out.
-2. Official releases are the evidence. Commentary shows what the market is discussing, and its numbers are checked against the release.
-3. The desk's view is stated against what is priced, in the contracts concerned and in basis points.
-4. Length follows the day, usually 300 to 600 words. A view that has not changed is not restated.
+From May 2013 to May 2015 I was a sales and trading associate on the short-rates desk at Bank of America Merrill Lynch. Short rates are the interest rates on short-term borrowing, and they move mostly with Federal Reserve policy. I funded a general-collateral portfolio of about $60 billion in Treasuries, TIPS and STRIPS, which means I borrowed cash against those government securities, and I was the primary backup for every trader on the desk. I also wrote a market note by hand that went out to about 3,000 people each day. A note like that depends on reading the day's data releases, Fed statements and market commentary first. I built Short Rates Desk to do that reading and that writing.
 
 ## What It Does
 
-[![The Today page with the close brief of December 16, 2026](/images/short-rates-desk/today.png)](/images/short-rates-desk/today.png)
+Short Rates Desk publishes a morning note and a closing note, scheduled for 7:00 AM and 4:15 PM ET each trading day. Each note leads with the most important news or research since the last one, whether that is a Fed decision or an inflation report. It sets a view against market prices. The closing note of December 23 said futures on SOFR, the overnight rate for borrowing against Treasuries, priced June 2027 at 4.79%, and that the contract was worth about 4.52%. That second number is the desk's fair value. A note can include one chart, and its numbers go through the same check as the text.
 
-* **Today**: the latest morning or close brief under a ribbon of SOFR, the 10-year yield, the Treasury's cash balance, and the Fed's overnight reverse repo balance, with a countdown to the next scheduled releases.
-* **Calendar**: market-moving releases with verified actual and previous values, each linked to its publisher.
-* **Markets**: money-market rates, the Treasury curve, and spreads, with each print marked fresh or stale.
-* **Archive**: the 60 most recent briefs.
+The Markets page lists money-market rates, Treasury yields and prediction-market odds on events such as the next Fed decision. It also has a table of the Treasuries that cost the most to borrow from the Fed's own holdings. Traders call these specials. The Calendar lists scheduled releases with their published results, and for a Fed meeting it shows the odds before the decision and the result after.
 
-## Sourcing and Checking
+<picture><source media="(max-width: 640px)" srcSet="/images/short-rates-desk/specials-phone.png" width="780" height="1177" /><img src="/images/short-rates-desk/specials.png" width="1696" height="1246" alt="The Specials table on the Markets page for the Federal Reserve's securities lending auction of December 23, 2026. Seven of 179 securities were lent above the 5 basis point minimum fee. The most expensive was a Treasury bill maturing March 25, 2027, at 133.5 basis points, followed by a bond maturing November 15, 2046, at 27.4 basis points." /></picture>
 
-Most of the work went into collecting public sources reliably. Pulling structured data from DTCC, OFR, FINRA TRACE, the NY Fed, prediction-market APIs, and free-form commentary means a custom adapter per source and a clustering step to dedupe the same idea showing up in ten places.
+*The top of the Specials table on December 23, 2026. A basis point (bp) is a hundredth of a percentage point.*
 
-Claude Opus writes each brief from a dated packet of evidence. A GPT model from a different lab then checks the facts and cannot rewrite the brief. A brief passes only if the checker has:
+## How It's Checked
 
-1. Reviewed every sentence, table cell, and heading.
-2. Tied every number to its source fields with a calculation, which code then recomputes.
-3. Confirmed every clock time is in Eastern time and matches the source's timestamp.
+Two models from different AI labs produce each note. Claude Opus is the writer. It receives a frozen copy of everything the system collected up to the note's cutoff and researches it with Python in a sandbox, an isolated machine with no network access. It then states a position, which is its view and the strongest case against that view, and writes the note from it. The next note starts from the same position, so a view carries from one note to the next.
 
-If the check fails, the writer corrects the flagged sentences and the whole brief is checked again, up to two times. If it still fails, the brief is held. The database will not publish text without a passing check of that exact text. Earlier versions sent each note through five steps, a writer, an argument reviewer, a fact checker, a reader, and a reviser; in November 2026 I cut the scheduled notes to one writer and one fact check with limited corrections.
+A GPT model from OpenAI is the checker. It looks up or recomputes every number, date and quote in the note from its own copy of the data and never sees the writer's calculations. It does not judge opinions. Anything it finds wrong goes back to the writer, which can fix the note up to three times. A note that still fails is held: it is not published, and I get an alert. Held notes are one reason some slots in the archive are empty.
 
-Smaller jobs use cheaper models. Claude Haiku summarizes commentary. Small models tag which event a piece of commentary belongs to through a fallback chain: if one model fails, the next is tried, and the log records which one answered.
+<picture><source media="(max-width: 640px)" srcSet="/images/short-rates-desk/process-phone.png" width="684" height="1116" /><img src="/images/short-rates-desk/process.png" width="1440" height="732" alt="Diagram of how a note is produced. In one conversation, Claude Opus researches the day's evidence with Python, states a position with the strongest case against it, and writes the note. A GPT model from a different lab then looks up or recomputes every number. Wrong numbers go back to the writer, which can fix the note up to three times. A note whose numbers all pass is published. A note with errors remaining is held." /></picture>
 
-## Records, Cost, and Evals
+## How It's Built
 
-* **Replay.** Every request to a model and every reply is stored with a fingerprint and linked to the step before it. A rerun reuses the saved replies and makes no new paid call. Each published brief carries the fingerprints of its evidence packet, its text, and its fact check.
-* **Cost per note.** Before each call the system reserves the call's full possible cost against that note's budget, including earlier attempts. The target is about $5 per finished note, and a note that would pass $20 is held.
-* **Evals on every change.** Eleven test cases run on every pull request, and a failure blocks the merge. One case holds five market-mechanics errors that reached published notes and confirms a gate now holds a note that contains them. Others cover instructions hidden in pasted research and copying more than 30 consecutive words from a source.
+A Python worker collects market data, Fed and Treasury documents, prediction-market odds and commentary into a Postgres database, and the website reads only from that database. A note costs about $2 in model fees, and a run that would spend more than $20 is stopped and the note is held.
 
-## Operations
-
-The changelog has 108 dated entries since May 2026, and each fix records what failed, since when, the cause, and the change. A watchdog opens an issue for every missed publishing slot. After each brief publishes, a scheduled agent reads it on the live site the way the desk would and files a dated review. A ledger counts recurring problems, and a problem seen three or more times is a candidate for a change; this review does not gate publication.
-
-## The Architecture
-
-A Python worker collects sources, groups duplicates, writes and checks the briefs, and saves them to Postgres (Neon). The Next.js site on Vercel only reads from Postgres, which keeps pages fast. Modal runs the scheduled jobs: one dispatcher wakes every minute, reads a schedule, and starts each job. GitHub Actions runs the tests and evals on every pull request and keeps manual fallbacks for the scheduled jobs. Alerts go out by email through Resend. An admin research-intake console behind HTTP Basic Auth handles pasting, uploading, and overriding failed notes.
+In December 2026 I replaced a long rulebook with a simpler design. The writer's instructions had reached about 1,600 words by October, with several review stages around them, and the notes kept breaking the list of banned phrases. I deleted those stages, about 59,000 lines of code, and cut the instructions to 384 words. The notes still spent too many sentences reporting prices that readers already have on their screens, so I gave the model the data as files, Python to test claims against it, and up to 20 turns of research before it writes. In five test runs of that design with a newer model, between 17% and 30% of the sentences only reported prices.
 
 ## Role
 
-I built the first version in a weekend with Claude Code, using the workflow I developed on Threadbase, and have since made changes with Claude Code and Codex. I set the publishing rules, the checks and the cost limits, and I run the site, which has about 100 unique visitors a month. I run it mainly as a learning project in AI research pipelines.
+I decided what a note must pass before it is published and what it may cost. Coding agents, Claude Code and Codex, wrote the code. I read the published notes and change the writer's instructions when they fall short. After several notes in a row argued the same standing view, I changed the instructions so that each note takes its subject from the news. I run the site today.
