@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="366" viewBox="0 0 720 366">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"/></marker>
+    <style>
+      .t{font-family:Geist,sans-serif;fill:#20242c}
+      .k{font-size:11px;font-weight:600;letter-spacing:0.9px;fill:#4f6684}
+      .b{font-size:16px;font-weight:600}
+      .d{font-size:13px;fill:#44484f}
+      .l{font-size:13px;font-weight:600;fill:#1f3a5f}
+    </style>
+  </defs>
+  <rect width="720" height="366" fill="#fcfbf8"/>
+  <text x="20" y="28" class="t k">THE WRITER: ONE CONVERSATION WITH CLAUDE OPUS</text>
+  <rect x="20" y="44" width="200" height="92" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="36" y="72" class="t b">1. Research</text><text x="36" y="94" class="t d">Reads the day's evidence</text><text x="36" y="112" class="t d">and tests it with Python</text>
+  <rect x="260" y="44" width="200" height="92" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="276" y="72" class="t b">2. Position</text><text x="276" y="94" class="t d">States a view and the</text><text x="276" y="112" class="t d">strongest case against it</text>
+  <rect x="500" y="44" width="200" height="92" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="516" y="72" class="t b">3. Note</text><text x="516" y="94" class="t d">Written from the position</text>
+  <line x1="222" y1="90" x2="256" y2="90" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="462" y1="90" x2="496" y2="90" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="650" y1="138" x2="650" y2="214" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="560" y1="216" x2="560" y2="140" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="546" y="172" text-anchor="end" class="t l">Wrong numbers go back to the writer,</text><text x="546" y="190" text-anchor="end" class="t l">which can fix the note up to three times</text>
+  <text x="20" y="246" class="t k">THE CHECKER: A GPT MODEL</text><text x="20" y="262" class="t k">FROM A DIFFERENT LAB</text>
+  <rect x="500" y="218" width="200" height="128" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="516" y="246" class="t b">4. Fact check</text><text x="516" y="268" class="t d">Looks up or recomputes</text><text x="516" y="286" class="t d">every number itself.</text><text x="516" y="304" class="t d">Does not judge opinions.</text>
+  <rect x="260" y="218" width="200" height="62" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="276" y="246" class="t b">Publish</text><text x="276" y="268" class="t d">every number passes</text>
+  <rect x="260" y="284" width="200" height="62" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="276" y="312" class="t b">Hold</text><text x="276" y="334" class="t d">errors remain</text>
+  <line x1="498" y1="249" x2="464" y2="249" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="498" y1="315" x2="464" y2="315" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#a)"/>
+  </svg>
