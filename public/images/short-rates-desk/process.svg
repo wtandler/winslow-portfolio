@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="416" viewBox="0 0 720 416">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="396" viewBox="0 20 720 396">
   <defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
     <style>
       .t{font-family:Geist,sans-serif;fill:#20242c}
       .h{font-size:22px;font-weight:600;letter-spacing:-0.3px}
-      .s{font-size:13px;fill:#63676e}
       .b{font-size:16px;font-weight:600}
       .d{font-size:13px;fill:#44484f}
       .k{font-size:11px;font-weight:600;letter-spacing:0.7px}
     </style>
   </defs>
   <rect width="720" height="416" fill="#fcfbf8"/>
-  <text x="20" y="40" class="t h">From evidence to published note</text><text x="20" y="62" class="t s">Blue arrows go forward. Amber arrows go back.</text>
+  <text x="20" y="62" class="t h">From evidence to published note</text>
   <rect x="20" y="92" width="200" height="92" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="36" y="120" class="t b">Research</text><text x="36" y="142" class="t d">Reads the day's evidence</text><text x="36" y="160" class="t d">and tests it with Python</text>
   <rect x="260" y="92" width="200" height="92" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="276" y="120" class="t b">Position</text><text x="276" y="142" class="t d">States a view and the</text><text x="276" y="160" class="t d">strongest case against it</text>
   <rect x="500" y="92" width="200" height="92" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="516" y="120" class="t b">Note</text><text x="516" y="142" class="t d">Written from the position</text>
