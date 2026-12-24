@@ -25,7 +25,7 @@ export default function ProjectsPage() {
           Products and case studies
         </h1>
         <p style={{ color: "var(--text-secondary)" }}>
-          Products I have built for enterprise teams and on my own.
+          Projects I have built for enterprise teams, and personal projects.
         </p>
       </div>
 
