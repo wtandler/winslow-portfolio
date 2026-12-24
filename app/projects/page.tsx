@@ -24,20 +24,8 @@ export default function ProjectsPage() {
         >
           Products and case studies
         </h1>
-        <p className="mb-4" style={{ color: "var(--text-secondary)" }}>
-          Case studies of products I have built. The enterprise work is change
-          and program management tooling on Microsoft platforms. The
-          independent work is a rates research site, a due diligence
-          questionnaire prototype for investor relations teams, a platform for
-          volunteer nurse chapters, a research briefing written by an agent
-          pipeline that I published from June to September 2026 and have
-          paused, and an account of the agent system I use to build Threadbase.
-        </p>
-        <p className="text-sm" style={{ color: "var(--text-tertiary)" }}>
-          On every product here I set the direction, design the system, write
-          the requirements and acceptance criteria, test, and decide releases.
-          I also run the products marked Live. Coding agents write and maintain
-          the code.
+        <p style={{ color: "var(--text-secondary)" }}>
+          Products I have built for enterprise teams and on my own.
         </p>
       </div>
 
