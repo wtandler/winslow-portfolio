@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="342" height="604" viewBox="0 0 342 604">
+<svg xmlns="http://www.w3.org/2000/svg" width="342" height="584" viewBox="0 20 342 584">
   <defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
     <style>
       .t{font-family:Geist,sans-serif;fill:#20242c}
       .h{font-size:22px;font-weight:600;letter-spacing:-0.3px}
-      .s{font-size:13px;fill:#63676e}
       .b{font-size:16px;font-weight:600}
       .d{font-size:13px;fill:#44484f}
       .k{font-size:11px;font-weight:600;letter-spacing:0.7px}
     </style>
   </defs>
   <rect width="342" height="604" fill="#fcfbf8"/>
-  <text x="16" y="34" class="t h">From evidence to note</text><text x="16" y="56" class="t s">Blue arrows go forward. Amber arrows go back.</text>
+  <text x="16" y="52" class="t h">From evidence to note</text>
   <rect x="16" y="78" width="310" height="66" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="32" y="106" class="t b">Research</text><text x="32" y="128" class="t d">Reads the day's evidence, tests it with Python</text>
   <path d="M171,146 L171,166" fill="none" stroke="#1f3a5f" stroke-width="1.75" marker-end="url(#n)"/>
   <rect x="16" y="170" width="310" height="66" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="32" y="198" class="t b">Position</text><text x="32" y="220" class="t d">A view and the strongest case against it</text>
