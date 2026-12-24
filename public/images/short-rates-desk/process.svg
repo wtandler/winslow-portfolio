@@ -1,27 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="366" viewBox="0 0 720 366">
-  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"/></marker>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="416" viewBox="0 0 720 416">
+  <defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
     <style>
       .t{font-family:Geist,sans-serif;fill:#20242c}
-      .k{font-size:11px;font-weight:600;letter-spacing:0.9px;fill:#4f6684}
+      .h{font-size:22px;font-weight:600;letter-spacing:-0.3px}
+      .s{font-size:13px;fill:#63676e}
       .b{font-size:16px;font-weight:600}
       .d{font-size:13px;fill:#44484f}
-      .l{font-size:13px;font-weight:600;fill:#1f3a5f}
+      .k{font-size:11px;font-weight:600;letter-spacing:0.7px}
     </style>
   </defs>
-  <rect width="720" height="366" fill="#fcfbf8"/>
-  <text x="20" y="28" class="t k">THE WRITER: ONE CONVERSATION WITH CLAUDE OPUS</text>
-  <rect x="20" y="44" width="200" height="92" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="36" y="72" class="t b">1. Research</text><text x="36" y="94" class="t d">Reads the day's evidence</text><text x="36" y="112" class="t d">and tests it with Python</text>
-  <rect x="260" y="44" width="200" height="92" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="276" y="72" class="t b">2. Position</text><text x="276" y="94" class="t d">States a view and the</text><text x="276" y="112" class="t d">strongest case against it</text>
-  <rect x="500" y="44" width="200" height="92" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="516" y="72" class="t b">3. Note</text><text x="516" y="94" class="t d">Written from the position</text>
-  <line x1="222" y1="90" x2="256" y2="90" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="462" y1="90" x2="496" y2="90" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="650" y1="138" x2="650" y2="214" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="560" y1="216" x2="560" y2="140" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#a)"/>
-  <text x="546" y="172" text-anchor="end" class="t l">Wrong numbers go back to the writer,</text><text x="546" y="190" text-anchor="end" class="t l">which can fix the note up to three times</text>
-  <text x="20" y="246" class="t k">THE CHECKER: A GPT MODEL</text><text x="20" y="262" class="t k">FROM A DIFFERENT LAB</text>
-  <rect x="500" y="218" width="200" height="128" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="516" y="246" class="t b">4. Fact check</text><text x="516" y="268" class="t d">Looks up or recomputes</text><text x="516" y="286" class="t d">every number itself.</text><text x="516" y="304" class="t d">Does not judge opinions.</text>
-  <rect x="260" y="218" width="200" height="62" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="276" y="246" class="t b">Publish</text><text x="276" y="268" class="t d">every number passes</text>
-  <rect x="260" y="284" width="200" height="62" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="276" y="312" class="t b">Hold</text><text x="276" y="334" class="t d">errors remain</text>
-  <line x1="498" y1="249" x2="464" y2="249" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="498" y1="315" x2="464" y2="315" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#a)"/>
-  </svg>
+  <rect width="720" height="416" fill="#fcfbf8"/>
+  <text x="20" y="40" class="t h">From evidence to published note</text><text x="20" y="62" class="t s">Blue arrows go forward. Amber arrows go back.</text>
+  <rect x="20" y="92" width="200" height="92" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="36" y="120" class="t b">Research</text><text x="36" y="142" class="t d">Reads the day's evidence</text><text x="36" y="160" class="t d">and tests it with Python</text>
+  <rect x="260" y="92" width="200" height="92" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="276" y="120" class="t b">Position</text><text x="276" y="142" class="t d">States a view and the</text><text x="276" y="160" class="t d">strongest case against it</text>
+  <rect x="500" y="92" width="200" height="92" rx="3" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.5"/><text x="516" y="120" class="t b">Note</text><text x="516" y="142" class="t d">Written from the position</text>
+  <path d="M222,138 L256,138" fill="none" stroke="#1f3a5f" stroke-width="1.75" marker-end="url(#n)"/>
+  <path d="M462,138 L496,138" fill="none" stroke="#1f3a5f" stroke-width="1.75" marker-end="url(#n)"/>
+  <path d="M650,186 L650,264" fill="none" stroke="#1f3a5f" stroke-width="1.75" marker-end="url(#n)"/>
+  <path d="M560,266 L560,188" fill="none" stroke="#b45309" stroke-width="1.75" marker-end="url(#o)"/>
+  <text x="546" y="222" class="t k" style="fill:#b45309" text-anchor="end">WRONG NUMBERS GO BACK</text><text x="546" y="239" class="t k" style="fill:#b45309" text-anchor="end">UP TO 3 FIXES</text>
+  <rect x="500" y="268" width="200" height="110" rx="3" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.5"/><text x="516" y="296" class="t b" style="fill:#ffffff">Fact check</text><text x="516" y="318" class="t d" style="fill:#ffffff">A model from a different</text><text x="516" y="336" class="t d" style="fill:#ffffff">AI lab looks up or</text><text x="516" y="354" class="t d" style="fill:#ffffff">recomputes every number</text>
+  <rect x="260" y="290" width="200" height="66" rx="3" fill="#f4f2ec" stroke="#1f3a5f" stroke-width="1.5"/><text x="276" y="318" class="t b">Publish</text><text x="276" y="340" class="t d">Every number passes</text>
+  <rect x="20" y="290" width="200" height="66" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/><text x="36" y="318" class="t b" style="fill:#b91c1c">Hold</text><text x="36" y="340" class="t d">Errors remain</text>
+  <path d="M498,323 L464,323" fill="none" stroke="#1f3a5f" stroke-width="1.75" marker-end="url(#n)"/>
+  <path d="M600,380 L600,394 L120,394 L120,360" fill="none" stroke="#b91c1c" stroke-width="1.75" marker-end="url(#r)"/>
+</svg>
