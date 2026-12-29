@@ -1,6 +1,6 @@
 ---
 title: Threadbase
-summary: "Software for enterprise change leaders that reads the reports, decks, assessments, and transcripts their programs already produce and flags changes, risks, dependencies, and contradictions, each linked to its source page."
+summary: "Software for enterprise change leaders that reads the reports, decks, assessments, and transcripts their programs already produce and looks for risks and conflicts across them, with links to the source pages."
 date: 2025-08
 updated: 2026-12
 platforms: [Portfolio intelligence, Azure, Evidence pipelines, Human governance]
@@ -15,59 +15,59 @@ urlLabel: Threadbase website
 
 ## The Problem
 
-Enterprise change leaders get status reports from each program that disagree with each other and are often out of date. What they need to know is usually already in the decks, assessments, and meeting transcripts their teams produce, but nobody reads all of it, and status tools only answer the questions someone thinks to ask, so risks nobody asked about go unreported.
-
-## The Product Decision
-
-Teams find real gains from AI by reorganizing their work around what AI can do; adding AI to an existing process makes that process only modestly better. Threadbase applies that idea to portfolio reporting: it gives the organization one central source of intelligence, drawn from every program's documents, that leaders and teams can orient their work around.
-
-I designed Threadbase to report findings without waiting for a question. It reads the documents each program produces, combines them into one portfolio view, and shows what changed, what needs a decision, and where programs contradict each other. I built it on two rules:
-
-1. **Evidence first.** Every material finding links to the source page it came from. Incomplete evidence is labeled incomplete, and the product separates a true all-clear from missing or stale data, so a failed extraction never shows up as zero issues.
-2. **Human governance.** Disputed or incomplete findings route to people for judgment. Reviewers accept, edit, or reject with recorded reasons, and every decision remains auditable.
+A large change portfolio produces more decks, assessments and transcripts than any one person can read. Each report covers its own program, so a conflict between two programs can go unnoticed until someone thinks to ask about it. Dashboards have the same gap because they show what each team reported.
 
 ## What It Does
 
-Threadbase replaces the portfolio roll-up. An AI reads every deck and report when it arrives, accepts the facts it is sure of, and asks a person only about the rest. It accepts a fact when its own checks leave nothing in question and its stated confidence is at least the level set in Threadbase's settings, 90% by default. Each question goes to the person who added the document and to the program team that owns it, with the source passage beside it. A person can reverse any fact the AI accepted.
+Threadbase reads each document as it arrives and keeps a current record of every program. It looks through those records for risks and conflicts and links each one to the pages behind it. I want it to warn a leader about a conflict between two programs while there is still time to change the plan. It does not do that reliably yet, and most of my current work is on that problem.
 
-Threadbase acts by itself whenever a person can see the act and undo it, and asks a person only for what cannot be undone or speaks for the organization. Approving and exporting reports, management decisions, legal holds, deletions and settings stay with a person, and each decision is recorded with the evidence behind it. Inside the engine, AI decides business meaning, relevance and what is worth investigating, and code does exact operations and enforces permissions.
+## Example
 
-Threadbase also does work no person could do. It keeps one current record of every program, built from all of their documents. Before anyone asks, its Insights analysis goes through each program that changed, follows the connections from it to other programs, people, teams, suppliers and dates, and reports where dates, capacity or dependencies conflict. It finds contradictions inside one project or across documents, such as a status, date, amount, owner or plan that another report does not support, and cites both sides.
+A program reports green for a launch that is four days before the sign-off it needs from another team.
 
-- **Reading on arrival.** A new document is read when it arrives, and the AI accepts its settled facts into the record without waiting for a person; in the [extraction lab](/projects/extraction-lab), reading a 20-slide deck cost about $0.20. Chat answers a new question about any program from the documents, with a target of a full answer within 12 seconds.
-- **Standing objectives.** The organization tells Threadbase what to watch in its own words, as standing objectives in the admin settings. An objective names no risk type or threshold. An agent rechecks each objective when the records change or on a date it sets, and saves its findings with the evidence for and against them and the questions still open.
-- **Reading the source pages.** The AI reads the page image and every text block, table cell, chart value and diagram node the file holds. Code then checks that each fact's words are on the page, and a model answers the fact's question again with the value hidden. A fact that fails either check goes to a person.
+<p><picture><source media="(max-width: 640px)" srcSet="/images/threadbase/example-phone.png" width="1080" height="1770" /><img src="/images/threadbase/example.png" width="1920" height="800" alt="Illustration with invented programs. Harbor plans to launch on May 8, Beacon's sign-off is on May 12, and the warning points out the gap." /></picture></p>
+
+*Illustration with invented programs.*
+
+## The Product Decision
+
+I decided that Threadbase should look for problems without being asked, because a leader can't ask about a risk they haven't heard of. An organization can also tell it in plain language what to watch, such as two programs needing the same people in the same month, and an agent checks again when the records change.
+
+If a document could not be read, Threadbase says so, since an empty list of risks would otherwise look like good news. I let the AI act alone where a person can see what it did and undo it. People still approve reports, record management decisions and delete records.
+
+## Testing the Analysis
+
+In December I tested the analysis on 50 made-up pages with 14 planted contradictions. Four of the runs read every page in a single pass, and each reported 12 findings, which at first looked as if the AI had missed some. The raw output showed that all four runs had found the full 14. The answer form allowed only 12 findings, so the AI had listed the other two as open questions and noted that it was out of room. A stronger model would have run into the same limit.
+
+The December contradictions were all inside single programs, so that test did not cover conflicts between programs like the one in the example. A newer test does. It uses made-up projects with 10 planted risks that can be found only by reading two programs together. On December 23, the version of Threadbase I was running then showed 1, 2 and 6 of them in three runs. A second AI reader, which was not told which version had produced each result, scored the runs again.
+
+I ran two alternatives on the same test. Both had more room to read and answer, and one also had shorter instructions. That one noticed 9 or 10 of the risks in every run but showed only 9, 5 and 4. Most of the missing ones were removed by checks I had written to stop unsupported warnings and by rules about the format of an answer. I have since repaired those checks and built the new version. It is switched off. In early January I expect to test it on made-up projects it has never seen, and I will decide whether to turn it on after I see the result.
+
+## Chat
+
+A person who gets a warning will want to know why Threadbase thinks so and what would change its conclusion. They can ask in Chat, which answers from the documents and links to the source pages. Chat works in the test build, but I have paused further work on it until the analysis passes its test. The first alpha team will not see it, and I will turn it on when it is ready.
 
 ## Current Status
 
-Threadbase runs in a private Azure development environment with nightly checks, and I am preparing the internal alpha. The current build does five things:
+Threadbase runs in an Azure test environment, and I am preparing an internal alpha. It reads decks, PDFs and images. It accepts a fact on its own when its checks raise no question and its confidence is at least 90%, a setting the organization can change. Other facts go to a person along with the source passage, and people can reverse the ones the AI accepted. The analysis can search every program and records the evidence for and against what it finds.
 
-1. The upload process checks files for malware, passwords, and keys.
-2. The document reader links extracted claims to their source pages.
-3. The review queue lists conflicting readings and facts that need a check.
-4. The system records a confidence band for each assessed recommendation and checks whether it qualifies for publication.
-5. The home page shows what changed and what needs review.
+Planned work:
 
-I am now building executive briefings and analysis across portfolios, so that a leader can get from any finding to its source page in two clicks. After that, five changes are planned:
+- Save the links between programs, people, teams and suppliers that the documents state, so the analysis can follow more of them.
+- Show people the questions the analysis leaves open and carries from one run to the next.
+- Lock a snapshot of the portfolio automatically at each month end.
 
-1. **Records and links without approval.** New records and links the AI finds in documents will enter the record without a person's approval once each one can be undone and its accuracy has been measured.
-2. **Monthly snapshots.** Threadbase will lock each month's snapshot itself at month end on the reporting calendar.
-3. **Background investigator.** The analysis will keep its own list of open questions between runs and record what became of each one.
-4. **Agent interface.** A client's own AI agents, such as Copilot, will query Threadbase as a checked source under each person's permissions.
-5. **Documents without upload.** Threadbase will watch a SharePoint folder or Teams channel and read each new document as it arrives.
+Ideas for after the alpha:
 
-## Trust Controls
+- Read new documents from SharePoint or Teams without an upload.
+- Let an organization's own AI agents query Threadbase under each person's permissions.
 
-Three controls make every finding checkable:
+## Longer Term
 
-- A finding publishes only after passing explicit gates, with a confidence band derived from its evidence.
-- Reporting periods, snapshots, and baselines are stored as records, so comparing the same two snapshots always returns the same list of changes.
-- Every mutation to the portfolio state is audited, and relationship history is append-only.
+If the analysis passes its tests, a monthly status meeting could spend less time on each program's update and more on the conflicts between programs. I would also like Threadbase to make use of its own history. It already stores the evidence behind each recorded decision, so it could tell the person who made the decision when a later document contradicts that evidence. After a year or so, the same records would show how often programs reported green and then missed their dates. I have not started on either of these.
 
-## Role
+## Role and Technology
 
-Threadbase is an independent build, designed for the enterprise change portfolios I work in professionally. I own the product vision, the system design, the specification, the build direction, and deployment to the test environment. The specification lists every guarantee the product makes, and each guarantee has at least one automated check that runs against a clean copy of the code and against the Azure development environment. Coding agents build to that specification, as described in [Agent Build System](/projects/ai-agent-build-system); the document reader was chosen and measured in the [Threadbase Extraction Lab](/projects/extraction-lab).
+Threadbase is an independent build, designed for the enterprise change portfolios I work in professionally. I own the product vision, system design, specification and build direction. Coding agents build to the specification, as described in [Agent Build System](/projects/ai-agent-build-system). I chose the document reader by measuring candidates in the [Threadbase Extraction Lab](/projects/extraction-lab).
 
-## Microsoft Ecosystem Fit
-
-The platform runs on Azure Container Apps and PostgreSQL with Entra-based identity and managed identities throughout, with infrastructure as code in Bicep. Decks, PDFs and images are read by an AI reader running GPT-6 Luna on its own Azure deployment. Azure AI Content Understanding supplies its readings of pictures, the table grids on PDF pages and the words on scanned pages, and every finding still points at its exact source page.
+It runs on Azure Container Apps and PostgreSQL with Microsoft Entra sign-in. Changes to the governed record are logged with who made them, and comparing the same two snapshots always gives the same list of changes.
